@@ -1,0 +1,152 @@
+<template>
+    <nav role="sidenav">
+        <ul>
+            <li>
+                <div class="whole">
+                    <a href="https://naver.com" style="text-decoration: none">
+                        <div class="d-flex">
+                            <div class="icon">
+                                <i class="far fa-address-book"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                사용자 권한
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </li>
+            <li>
+                <div class="whole">
+                    <a href="https://naver.com" style="text-decoration: none">
+                        <div class="d-flex">
+                            <div class="icon">
+                                <i class="fas fa-th-list"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                사용자 현황 리스트
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </li>
+             <li>
+                <div class="whole">
+                    <a href="https://naver.com" style="text-decoration: none">
+                        <div class="d-flex">
+                            <div class="icon">
+                                <i class="fas fa-list-alt"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                기숙사 입주 현황 리스트
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </li>
+             <li>
+                <div class="whole">
+                    <a href="https://naver.com" style="text-decoration: none">
+                        <div class="d-flex">
+                            <div class="icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                무료버전 MS-CHART 이용 차트현황
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </li>
+             <li>
+                <div class="whole">
+                    <a href="https://naver.com" style="text-decoration: none">
+                        <div class="d-flex">
+                            <div class="icon">
+                                <i class="fas fa-bars"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                메뉴1
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </li>
+             <li>
+                <div class="whole">
+                    <a href="https://naver.com" style="text-decoration: none">
+                        <div class="d-flex">
+                            <div class="icon">
+                                <i class="fas fa-bars"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                메뉴2
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </li>
+        </ul> 
+    </nav>
+</template>
+<script src="https://kit.fontawesome.com/cd82cdc07c.js" crossorigin="anonymous"></script>
+<script>
+export default {
+    name: "SideNav",
+    methods:{
+        
+    }
+}
+</script>
+
+<style lang="scss">
+nav[role=sidenav]{
+    width: 40px;
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
+    background-color: ghostwhite;
+    overflow-x: hidden;
+    z-index: 100;
+
+    &:hover{
+        width: 200px;
+    }
+    ul{
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    li{
+        width: 160px;
+        word-break: keep-all;
+        padding: 15px 0;
+        list-style: none;
+        cursor: pointer;
+    }
+    li:hover{
+        .whole{
+            background-color: rgba(170, 169, 169, 0.1);
+        }
+    }
+    .icon{
+        width: 40px;
+        flex-basis: 40px;
+        text-align: center;
+        font-size: 1.1rem;
+        padding: 15px;
+    }
+}
+a{
+    color: black;
+}
+.usmg{
+    padding: 10px;
+}
+.whole{
+    display: flex;
+}
+.flex-grow-1{
+    padding: 10px;
+}
+</style>

@@ -1,0 +1,12 @@
+@import '~bootstrap/scss/bootstrap';
+@import '@fortawesome/fontawesome-free/scss/fontawesome.scss';
+
+
+
+main[role=main]{
+    margin-left: 40px;
+    
+    &.no-margin{
+        margin-left: 0;
+    }
+}
