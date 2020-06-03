@@ -1,35 +1,53 @@
 <template>
 <div class="container">
-    <div class="login" @keyup.13="user()">
+    <div class="login">
         <img src="public/logogo.png" alt=""><br>
         <h1>로그인</h1>
         <div class="id">
-            <input type="text" placeholder="아이디" class="inputs">
+            <input type="text" placeholder="아이디" class="inputs" id="meid"
+                v-model.trim="id"
+                @keyup.enter="login">
         </div>
         <div class="password">
-            <input type="password" placeholder="비밀번호" class="inputs">
+            <input type="password" placeholder="비밀번호" class="inputs" id="mepass"
+                v-model.trim="password"
+                @keyup.enter="login">
         </div>
         <button class="btn btn-primary btn-lg rounded-0"
-        @click="user()" @keyup.enter="user()">로그인</button>
+            @click="login">로그인</button>
     </div>
 </div>
 </template>
 <script>
 export default {
     name: "LoginApp",
-    data:{
-       
-    },
-    computed:{
-        user(){
-            return this.$router.push({
-                name: "usermanage"
-            })
+    data(){
+        return {
+            id: "",
+            password: ""
         }
     },
+    computed:{
+    },
+    mounted(){
+        this.$store.dispatch("user/check")
+        .then(()=>{
+            console.log("LOGGED IN")
+        })
+        .catch(()=>{
+            console.log("FAIL")
+        })
+    },
     methods:{
-        if(){
-
+       login(){
+            if(this.id === "" || this.password === ""){
+                alert("정보를 다 입력해주세요");
+                return;
+            }
+            this.$store.dispatch("user/login", {
+                id: this.id,
+                password: this.password
+            })
         }
     }
 }

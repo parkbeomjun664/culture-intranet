@@ -20,9 +20,9 @@ exports.login = (req, res, next) => {
         res.cookie("x-access-token", token, {
             domain:process.env.AUTH_HOST,
             expires:d,
-            httpOnly:true,
+            // httpOnly:true,
             // secure:true,
-            sameSite:true
+            // sameSite:true
         });
 
         res.status(200).send({

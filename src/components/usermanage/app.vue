@@ -1,13 +1,16 @@
 <template>
     <div class="container-fluid">
-        <div>
-            <h2>사용자 관리</h2>
+        <div class="up">
+            <h3 id="h2">사용자 관리
+                <input type="button" class="btn btn-primary col-1"
+                value="조회" id="replay" onClick="history.go(0)">
+            </h3>
         </div>
         <div class="wholee" id="cols">
             <div class="row" id="rows">
                 <div class="col col-200 pr-0" id="use">
                     <table class="name">
-                        <tr v-for="user in users" :key="user.id">
+                        <tr v-for="user in users" :key="user.id" @click="ifm()">
                             <td>{{user.id}}</td>
                             <td>{{user.name}}</td>
                         </tr>
@@ -16,7 +19,6 @@
                         {{users.length}}명의 사용자가 있습니다.
                     </div>
                 </div>
-                
                 <div class="col">
                     <div class="user">
                         <div class="row my-2">
@@ -30,7 +32,7 @@
                         </div>
                         <div class="row my-2">
                             <div class="col col-100 pr-0">
-                                설명 
+                                사용자명 
                             </div>
                             <div class="col">
                                 <input type="text" readonly="readonly"
@@ -46,7 +48,7 @@
                             </div>
                             <div class="col">
                                 <input type="password"
-                                    class="form-control form-control-sm rounded-0"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
                                     :value="selectedUser.password">
                             </div>
                         </div>
@@ -55,9 +57,9 @@
                                 그룹
                             </div>
                             <div class="col">
-                                <input type="text"
-                                    class="form-control form-control-sm rounded-0"
-                                    :value="selectedUser.password">
+                                <input type="text" 
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.group">
                             </div>
                         </div>
                         <div class="row my-2">
@@ -66,32 +68,30 @@
                             </div>
                             <div class="col a">
                                 <div class="input-group mb-3">
-                                    <input type="text" class="form-control form-control-sm rounded-0 col-6 floa-left">
+                                    <input type="text" class="form-control form-control-sm rounded-0 col-6 floa-left" readonly="readonly" :value="selectedUser.frontemail">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text" id="basic-addon1">@</span>
                                     </div>
-                                    <input type="text" class="form-control form-control-sm rounded-0 col-6" aria-label="Username" aria-describedby="basic-addon1">
+                                    <input type="text" class="form-control form-control-sm rounded-0 col-6" aria-label="Username" aria-describedby="basic-addon1" readonly="readonly" :value="selectedUser.behindemail">
                                 </div>
                             </div>
                         </div>
                            <div class="row my-2">
-                            <div class="col col-100 pr-0">
+                            <div class="col col-100 pr-0" >
                                 성별
                             </div>
                                 <div class="col-5">
-                                    <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
-                                    <label class="form-check-label" for="exampleRadios1">
-                                        남성
-                                    </label>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3" disabled>
+                                    <label class="form-check-label" for="inlineRadio3">남성</label>
                                 </div>
                                 </div>
                                 <div>
                                     <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2" value="option2">
-                                    <label class="form-check-label" for="exampleRadios2">
-                                        여성
-                                    </label>
+                                        <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
+                                        <label class="form-check-label" for="exampleRadios1">
+                                            여성
+                                        </label>
                                     </div>
                                 </div>                           
                             </div>
@@ -101,8 +101,8 @@
                             </div>
                             <div class="col">
                                 <input type="text"
-                                    class="form-control form-control-sm rounded-0"
-                                    :value="selectedUser.password">
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.country">
                             </div>
                         </div>
                         <div class="row my-2">
@@ -111,8 +111,8 @@
                             </div>
                             <div class="col">
                                 <input type="date"
-                                    class="form-control form-control-sm rounded-0"
-                                    :value="selectedUser.password">
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.registered">
                             </div>
                         </div>
                         <div class="row my-2">
@@ -121,8 +121,8 @@
                             </div>
                             <div class="col">
                                 <input type="text"
-                                    class="form-control form-control-sm rounded-0"
-                                    :value="selectedUser.password"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.phonenb"
                                    >
                             </div>
                         </div>
@@ -131,9 +131,10 @@
                                 여권 번호
                             </div>
                             <div class="col">
-                                <input type="text"
-                                    class="form-control form-control-sm rounded-0"
-                                    :value="selectedUser.password">
+                                <input type="text" 
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.passport"
+                                    >
                             </div>
                         </div>
                         <div class="row my-2">
@@ -142,26 +143,43 @@
                             </div>
                             <div class="col">
                                 <input type="date"
-                                    class="form-control form-control-sm rounded-0"
-                                    :value="selectedUser.password">
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.birth">
                             </div>
                         </div>
                        <div class="row my-2">
                             <div class="col col-100 pr-0">
                                 쉼터 입주 
                             </div>
-                                <div class="col-5">
-                                    <div class="form-check">
-                                        <input class="form-check-input position-static" type="checkbox" id="blankCheckbox" value="option1" aria-label="...">
-                                        입주
+                            <div class="col-5">
+                               <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="inlineCheckbox1" value="option1">
+                                    <label class="form-check-label" for="inlineCheckbox1">입주</label>
                                     </div>
                                 </div>                          
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                입주일
                             </div>
+                            <div class="col">
+                                <input type="date"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.enterday">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+            <div class="d-flex flex-row-reverse bd-highlight" id="btns">
+            <button class="btn btn-primary btn-sm col-2" id="smalls" @click="exel()">Exel</button>
+            <button class="btn btn-primary btn-sm col-2" id="small" @click="newps()">등록</button>
+            <button class="btn btn-primary btn-sm col-2" id="small" @click="user()">수정</button>
+            <button class="btn btn-primary btn-sm col-2" id="small" @click="deletes()">삭제</button>
+            </div>
     </div>
+    
 </template>
 <script>
 export default {
@@ -194,21 +212,46 @@ export default {
             selectedUser:{
                 id: 1003,
                 name: "박범준2",
-                description: "설명"
+                description: "누구누구",
+                group: "해양",
+                password: "parkbeomjun",
+                frontemail: "herobeomjun",
+                behindemail: "google.com",
+                country: "South Korea",
+                registered: "2020-05-30",
+                phonenb: "010-2846-6470",
+                passport: "12341234",
+                birth: "2020-05-30",
+                enterday: "2020-12-12"
             },
-            return(){
-                onlyNumber: '';
-            }
+            
         }
     },
     methods:{
+        newps(){
 
-    },
-    watch:{
-        onlyNumber(){
-            return this.onlyNumber = this.onlyNumber.replace(/[^0-9]/g, '');
+            return this.$router.push({
+                name: "enrollment"
+            })
+        },
+
+        user(){
+            return this.$router.push({
+                name: "modify"
+            })
+        },
+
+        ifm(){
+           console.log("Asd")
+        },
+        deletes(){
+            confirm("위 사용자를 삭제하시겠습니까?")
         }
+    },
+    computed:{
+     
     }
+
 }
 </script>
 <style lang="scss">
@@ -228,7 +271,7 @@ export default {
 }
 .explain,.user{
     border: solid 1px gray;
-    padding: 30px;
+    padding: 25px;
     margin: 10px;
 }
 #cols{
@@ -239,10 +282,10 @@ export default {
 #use{
     border: solid 1px gray;
     margin: 10px 0px 10px 25px;
+    height: 720px;
 }
 td{
     text-align: center;
-    padding: 20px;
     border-bottom: solid 1px gray;
 }
 #howmany{
@@ -252,6 +295,38 @@ td{
     font-size: 12px;
 }
 #rows{
-    margin: 20px 10px 20px 10px;
+    margin: 10px 0px 10px 0px;
+}
+td{
+    padding: 10px 25px 5px 20px;
+}
+#replay{
+    float: right;
+}
+.up{
+    margin: 10px;
+}
+.user{
+    height: 150px;
+}
+.explain{
+    height: 10px;
+}
+.col{
+    height: 42px;
+}
+#btns{
+    margin: 10px;
+}
+#small{
+    height: 40px;
+    margin: 0px 2px 0px 2px;
+}
+#smalls{
+    height: 40px;
+    margin: 0px 0px 0px 0px;
+}
+.name{
+    padding: 0px 0px 0px 0px; 
 }
 </style>

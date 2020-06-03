@@ -1,0 +1,303 @@
+<template>
+    <div class="container-fluid">
+        <div class="up">
+            <h3 id="h2">사용자 수정
+                <input type="button" class="btn btn-primary col-1"
+                value="조회" id="replay" onClick="history.go(0)">
+            </h3>
+        </div>
+        <div class="wholee" id="cols">
+            <div class="row" id="rows">
+                <div class="col">
+                    <div class="user">
+                        <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                사용자 ID
+                            </div>
+                            <div class="col">
+                                <input type="text" 
+                                class="form-control form-control-sm rounded-0" :value="selectedUser.id" readonly="readonly">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                설명 
+                            </div>
+                            <div class="col">
+                                <input type="text"
+                                class="form-control form-control-sm rounded-0" :value="selectedUser.description" readonly="readonly">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain">
+                        <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                비밀번호
+                            </div>
+                            <div class="col">
+                                <input type="password"
+                                    class="form-control form-control-sm rounded-0" 
+                                    :value="selectedUser.password">
+                            </div>
+                        </div>
+                         <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                그룹
+                            </div>
+                            <div class="col">
+                                <input type="text"
+                                    class="form-control form-control-sm rounded-0"
+                                    :value="selectedUser.group">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                이메일
+                            </div>
+                            <div class="col a">
+                                <div class="input-group mb-3">
+                                    <input type="text" class="form-control form-control-sm rounded-0 col-6 floa-left" :value="selectedUser.frontemail">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" id="basic-addon1">@</span>
+                                    </div>
+                                    <input type="text" class="form-control form-control-sm rounded-0 col-6" aria-label="Username" aria-describedby="basic-addon1" :value="selectedUser.behindemail">
+                                </div>
+                            </div>
+                        </div>
+                           <div class="row my-2">
+                            <div class="col col-100 pr-0" >
+                                성별
+                            </div>
+                                <div class="col-5">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
+                                        <label class="form-check-label" for="exampleRadios1">
+                                            남성
+                                        </label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
+                                        <label class="form-check-label" for="exampleRadios1">
+                                            여성
+                                        </label>
+                                    </div>
+                                </div>                           
+                            </div>
+                         <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                국적
+                            </div>
+                            <div class="col">
+                                <input type="text"
+                                    class="form-control form-control-sm rounded-0"
+                                    :value="selectedUser.country">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                등록 일자
+                            </div>
+                            <div class="col">
+                                <input type="date"
+                                    class="form-control form-control-sm rounded-0"
+                                    :value="selectedUser.registered">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                핸드폰 번호
+                            </div>
+                            <div class="col">
+                                <input type="text"
+                                    class="form-control form-control-sm rounded-0"
+                                    :value="selectedUser.phonenb"
+                                   >
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                여권 번호
+                            </div>
+                            <div class="col">
+                                <input type="text" 
+                                    class="form-control form-control-sm rounded-0"
+                                    :value="selectedUser.passport"
+                                    >
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                생년 월 일
+                            </div>
+                            <div class="col">
+                                <input type="date"
+                                    class="form-control form-control-sm rounded-0" 
+                                    :value="selectedUser.birth">
+                            </div>
+                        </div>
+                       <div class="row my-2">
+                            <div class="col col-100 pr-0">
+                                쉼터 입주 
+                            </div>
+                            <div class="col-5">
+                               <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="inlineCheckbox1" value="option1">
+                                    <label class="form-check-label" for="inlineCheckbox1">입주</label>
+                                    </div>
+                                </div>                          
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="d-flex flex-row-reverse bd-highlight" id="btns">
+            <button class="btn btn-primary btn-sm col-2" id="cancel" @click="ok()">확인</button>
+            <button class="btn btn-primary btn-sm col-2" id="ok" @click="cancel()">취소</button>
+
+            </div>
+
+    </div>
+</template>
+<script>
+export default {
+    name: "modify",
+    data(){
+        return {
+            users: [{
+                id: 1001,
+                name: "박범준1"
+            },{
+                id: 1002,
+                name: "박범준2"
+            },{
+                id: 1003,
+                name: "박범준3"
+            },{
+                id: 1004,
+                name: "박범준4"
+            },{
+                id: 1005,
+                name: "박범준5"
+            },{
+                id: 1006,
+                name: "박범준6"
+            },{
+                id: 1007,
+                name: "박범준7"
+            },
+            ],
+            selectedUser:{
+                id: 1003,
+                name: "박범준2",
+                description: "설명",
+                group: "해양",
+                password: "parkbeomjun",
+                frontemail: "herobeomjun",
+                behindemail: "google.com",
+                country: "South Korea",
+                registered: "2020-05-30",
+                phonenb: "010-2846-6470",
+                passport: "12341234",
+                birth: "2020-05-30"
+            },
+            
+        }
+    },
+    methods:{
+        cancel(){
+            this.body = ""
+            return this.$router.push({
+                name: "usermanage"
+            })
+        }
+    },
+    computed:{
+        deletes(){
+        },
+       
+        ok(){
+
+        },
+    }
+}
+</script>
+<style lang="scss">
+.col-100{
+    flex-basis: 100px;
+    flex-grow: 0;
+}
+.col-200{
+    flex-basis: 200px;
+    flex-grow: 0;
+}
+.form-control form-control-sm rounded-0 col-5{
+    display: inline-block;
+}
+.input-group-text{
+    height: 31px;
+}
+.explain,.user{
+    border: solid 1px gray;
+    padding: 25px;
+    margin: 10px;
+}
+#cols{
+    border: solid 1px gray;
+    padding: 0px 0px 0px 0px;
+    margin: 10px;
+    height: 765px;
+}
+#use{
+    border: solid 1px gray;
+    margin: 10px 0px 10px 25px;
+    height: 720px;
+}
+td{
+    text-align: center;
+    border-bottom: solid 1px gray;
+}
+#howmany{
+    text-align: center;
+    padding: 30px 0px 0px 0px;
+    color: gray;
+    font-size: 12px;
+}
+#rows{
+    margin: 10px 0px 10px 0px;
+}
+td{
+    padding: 10px 25px 5px 20px;
+}
+#replay{
+    float: right;
+}
+.up{
+    margin: 10px;
+}
+.user{
+    height: 150px;
+}
+.explain{
+    height: 560px;
+}
+.col{
+    height: 42px;
+}
+#btns{
+    margin: 10px;
+}
+#cancel{
+    height: 40px;
+    margin: 0px 2px 0px 2px;
+}
+#ok{
+    height: 40px;
+    margin: 0px 0px 0px 0px;
+}
+.name{
+    padding: 0px 0px 0px 0px;
+}
+</style>

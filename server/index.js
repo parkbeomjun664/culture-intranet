@@ -26,6 +26,18 @@ app.use(express.json());
 app.use((require('cookie-parser'))());
 app.use(express.urlencoded({extended:false}));
 
+app.use((req, res, next)=>{
+    res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+    if(req.method == "OPTIONS"){
+        res.setHeader("Access-Control-Allow-Methods", "*");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Access-Token, Cookie");
+        res.send();
+    } else{
+        next();
+    }
+})
+
 // /api/auth 을 제외한 경로는 authMiddleWare를 거친다.
 app.use(/\/api\/(?!auth).*/, require('./middleware/auth.js').apiAuth);
 

@@ -3,13 +3,13 @@
         <ul>
             <li>
                 <div class="whole">
-                    <a href="https://naver.com" style="text-decoration: none">
+                    <a href="http://127.0.0.1:5500/dist/#/usermanage" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
                                 <i class="far fa-address-book"></i>
                             </div>
                             <div class="flex-grow-1">
-                                사용자 권한
+                                사용자 관리
                             </div>
                         </div>
                     </a>
@@ -17,7 +17,7 @@
             </li>
             <li>
                 <div class="whole">
-                    <a href="https://naver.com" style="text-decoration: none">
+                    <a href="http://127.0.0.1:5500/dist/#/webreport" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
                                 <i class="fas fa-th-list"></i>
@@ -31,7 +31,7 @@
             </li>
              <li>
                 <div class="whole">
-                    <a href="https://naver.com" style="text-decoration: none">
+                    <a href="http://127.0.0.1:5500/dist/#/dormitory" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
                                 <i class="fas fa-list-alt"></i>
@@ -45,7 +45,7 @@
             </li>
              <li>
                 <div class="whole">
-                    <a href="https://naver.com" style="text-decoration: none">
+                    <a href="http://127.0.0.1:5500/dist/#/freechart" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
                                 <i class="fas fa-chart-bar"></i>
@@ -59,13 +59,13 @@
             </li>
              <li>
                 <div class="whole">
-                    <a href="https://naver.com" style="text-decoration: none">
+                    <a href="http://127.0.0.1:5500/dist/#/dentist" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
-                                <i class="fas fa-bars"></i>
+                                <i class="fas fa-tooth"></i>
                             </div>
                             <div class="flex-grow-1">
-                                메뉴1
+                                치과 치료 현황
                             </div>
                         </div>
                     </a>
