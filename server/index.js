@@ -52,7 +52,7 @@ app.use(function(err, req, res, next) {
     if(!err.forUser) next(err);
     else{
         let statusCode = 400;
-        if(/5\d{2}/.test(err.errorCode)) statusCode = 402;
+        if(/5\d{2}/.test(err.errorCode)) statusCode = 401;
         logger.error(err);
         res.status(statusCode).json({
             success: false,

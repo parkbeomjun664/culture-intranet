@@ -1,250 +1,321 @@
-<template>
+<template scoped>
     <div class="container-fluid">
-        <div class="up">
-            <h3 id="h2">사용자 현황 리스트
-                <input type="button" class="btn btn-primary col-1"
-                value="조회" id="replay" onClick="history.go(0)">
-            </h3>
+        <div class="up d-flex">
+            <h3>사용자 현황 리스트</h3> 
+            <input type="text" class="form-control ml-auto mr-2 col-3"
+                placeholder="사용자 ID로 검색하세요"
+                v-model="searchStr"
+                >      
+            <button class="btn btn-primary">
+                조회
+            </button>
         </div>
-    <div>
-        <table id="report" class="table table-bordered">
-            <thead>
-                <tr class="table-active">
-                    <th scope="col"></th>
-                    <th scope="col">ID</th>
-                    <th scope="col">설명</th>
-                    <th scope="col">비밀번호</th>
-                    <th scope="col">그룹</th>
-                    <th scope="col">이메일</th>
-                    <th scope="col">성별</th>
-                    <th scope="col">국적</th>
-                    <th scope="col">등록일자</th>
-                    <th scope="col">핸드폰 번호</th>
-                    <th scope="col">여권 번호</th>
-                    <th scope="col">생년 월 일</th>
-                    <th scope="col">쉼터 입주 여부</th>
-                    <th scope="col">입주일</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th scope="row" class="web" >1</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                <tr>
-                    <th scope="row" class="web" >2</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                 <tr>
-                    <th scope="row" class="web" >3</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                <tr>
-                    <th scope="row" class="web" >4</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                <tr>
-                    <th scope="row" class="web" >5</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                <tr>
-                    <th scope="row" class="web" >6</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                <tr>
-                    <th scope="row" class="web" >7</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                <tr>
-                    <th scope="row" class="web" >8</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                <tr>
-                    <th scope="row" class="web" >9</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                <tr>
-                    <th scope="row" class="web" >10</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                <tr>
-                    <th scope="row" class="web" >11</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-                <tr>
-                    <th scope="row" class="web" >12</th>
-                    <td>qwer</td>
-                    <td>aaa</td>
-                    <td>sks</td>
-                    <td>해양</td>
-                    <td>herobeomjun@gmail.com</td>
-                    <td>남</td>
-                    <td>South korea</td>
-                    <td>2020-05-1</td>
-                    <td>010 2341 1234</td>
-                    <td>1234548</td>
-                    <td>2005 01 20</td>
-                    <td>Y</td>
-                    <td>2005 01 01</td>
-                </tr>
-
-            </tbody>
-        </table>
-
-    </div>
+        <div>
+            <table id="report" class="table table-bordered">
+                <thead>
+                    <tr class="table-active">
+                        <th scope="col"></th>
+                        <th scope="col" @click="sort('idss')">
+                            ID
+                            <i v-if="sortKey == 'idss'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>
+                        <th scope="col" @click="sort('explains')">
+                            설명
+                            <i v-if="sortKey == 'explains'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>
+                        <th scope="col" @click="sort('passwords')">
+                            비밀번호
+                            <i v-if="sortKey == 'passwords'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>
+                        <th scope="col" @click="sort('groups')">
+                            그룹
+                            <i v-if="sortKey == 'groups'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>
+                        <th scope="col" @click="sort('emails')">
+                            이메일
+                            <i v-if="sortKey == 'emails'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>
+                        <th scope="col" @click="sort('mans')">
+                            성별
+                            <i v-if="sortKey == 'mans'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>  
+                        <th scope="col" @click="sort('country')">
+                            국적
+                            <i v-if="sortKey == 'country'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>                          
+                        <th scope="col" @click="sort('when')">
+                            등록 일자
+                            <i v-if="sortKey == 'when'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>   
+                        <th scope="col" @click="sort('numbers')">
+                            핸드폰 번호
+                            <i v-if="sortKey == 'numbers'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>   
+                        <th scope="col" @click="sort('passports')">
+                            여권 번호
+                            <i v-if="sortKey == 'passports'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>   
+                        <th scope="col" @click="sort('births')">
+                            생년 월 일
+                            <i v-if="sortKey == 'births'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>   
+                        <th scope="col" @click="sort('eorg')">
+                            생년 월 일
+                            <i v-if="sortKey == 'eorg'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>   
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="report in filteredReports" :key="report.reportId">
+                        <th scope="row" class="web">{{report.reportId}}</th>
+                        <td class="q">{{report.idss}}</td>
+                        <td class="q">{{report.explains}}</td>
+                        <td class="q">{{report.passwords}}</td>
+                        <td class="q">{{report.groups}}</td>
+                        <td class="q">{{report.emails}}</td>
+                        <td class="q">{{report.mans}}</td>
+                        <td class="q">{{report.country}}</td>
+                        <td class="q">{{report.when}}</td>
+                        <td class="q">{{report.numbers}}</td>
+                        <td class="q">{{report.passports}}</td>
+                        <td class="q">{{report.births}}</td>
+                        <td class="q">{{report.eorg}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </template>
 <script>
+import { mapState } from 'vuex';
+
 export default {
     name: "webreport",
     data(){
         return{ 
-        number:[
-            {a : 1},
-            {a : 2},
+            searchStr: "",
+            sortKey: 'idss',
+            sortDirection: true,
+            reports: [
+                {
+                reportId: 1,
+                idss: "1001",
+                explains: "X",
+                passwords: "123512",
+                groups: "qwer",
+                emails: "herobeomjun@gmail.com",
+                mans: "남",
+                country : "KOREA",
+                when : "20202-12-11",
+                numbers: "010-1234-1234",
+                passports: "37283",
+                births: "2010-12-12",
+                eorg: "Y"
+            },{
+                reportId: 2,
+                idss: "1002",
+                explains: "X",
+                passwords: "123512",
+                groups: "qwerw",
+                emails: "herobeomjun@gmail.com",
+                mans: "남",
+                country : "KOREA",
+                when : "20202-12-12",
+                numbers: "010-1234-1234",
+                passports: "37283",
+                births: "2010-12-12",
+                eorg: "N"
+            },{
+                reportId: 3,
+                idss: "1003",
+                explains: "X",
+                passwords: "123512",
+                groups: "qwer",
+                emails: "herobeomjun@gmail.com",
+                mans: "남",
+                country : "KOREA",
+                when : "20202-12-13",
+                numbers: "010-1234-1234",
+                passports: "37283",
+                births: "2010-12-12",
+                eorg: "Y"
+            },{
+                reportId: 4,
+                idss: "1004",
+                explains: "X",
+                passwords: "123512",
+                groups: "qwer",
+                emails: "herobeomjun@gmail.com",
+                mans: "남",
+                country : "KOREA",
+                when : "20202-12-14",
+                numbers: "010-1234-1234",
+                passports: "37283",
+                births: "2010-12-12",
+                eorg: "Y"
+            },{
+                reportId: 6,
+                idss: "1006",
+                explains: "X",
+                passwords: "123512",
+                groups: "qwer",
+                emails: "herobeomjun@gmail.com",
+                mans: "남",
+                country : "KOREA",
+                when : "20202-12-18",
+                numbers: "010-1234-1234",
+                passports: "37283",
+                births: "2010-12-12",
+                eorg: "N"
+            },{
+                reportId: 7,
+                idss: "1007",
+                explains: "X",
+                passwords: "123512",
+                groups: "qwer",
+                emails: "herobeomjun@gmail.com",
+                mans: "남",
+                country : "KOREA",
+                when : "20202-12-23",
+                numbers: "010-1234-1234",
+                passports: "37283",
+                births: "2010-12-12",
+                eorg: "N"
+            },{
+                reportId: 8,
+                idss: "1008",
+                explains: "X",
+                passwords: "123512",
+                groups: "qwer",
+                emails: "herobeomjun@gmail.com",
+                mans: "남",
+                country : "KOREA",
+                when : "20202-12-02",
+                numbers: "010-1234-1234",
+                passports: "37283",
+                births: "2010-12-12",
+                eorg: "N"
+            },{
+                reportId: 9,
+                idss: "1009",
+                explains: "X",
+                passwords: "123512",
+                groups: "qwer",
+                emails: "herobeomjun@gmail.com",
+                mans: "남",
+                country : "KOREA",
+                when : "20202-12-02",
+                numbers: "010-1234-1234",
+                passports: "37283",
+                births: "2010-12-12",
+                eorg: "N"
+            },
             ]
         }
     },
+    mounted(){
+        this.$store.dispatch("webreport/list");
+    },
+    computed:{
+        filteredReports(){
+            return this.reports.filter(
+                el => el.idss.includes(this.searchStr)
+            ).sort((a, b)=>{
+                if(this.sortDirection){
+                    if(a[this.sortKey] < b[this.sortKey])
+                        return -1;
+                    else if(a[this.sortKey] == b[this.sortKey])
+                        return 0;
+                    else
+                        return 1;
+                } else{
+                    if(a[this.sortKey] < b[this.sortKey])
+                        return 1;
+                    else if(a[this.sortKey] == b[this.sortKey])
+                        return 0;
+                    else
+                        return -1;
+                }
+            })
+        },
+        // ...mapState("webreport", {
+        //     reports: "list"
+        // })
+    },
     methods:{
-
+        sort(key){
+            if(this.sortKey == key){
+                this.sortDirection = !this.sortDirection;
+            } else{
+                this.sortKey = key;
+                this.sortDirection = true;
+            }
+        }
     }
 }
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 th{
     text-align: center;
 }
+.q{
+    text-align: center;
+}
+.form-control{
+    width: 50%;
+}
+.up{
+    margin: 0.8rem;
+    margin-bottom: 1.2rem;
+}
 
 </style>
+

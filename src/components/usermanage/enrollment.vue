@@ -16,7 +16,7 @@
                             </div>
                             <div class="col">
                                 <input type="text" 
-                                class="form-control form-control-sm rounded-0" :value="selectedUser.id">
+                                class="form-control form-control-sm rounded-0">
                             </div>
                         </div>
                         <div class="row my-2">
@@ -25,7 +25,7 @@
                             </div>
                             <div class="col">
                                 <input type="text"
-                                class="form-control form-control-sm rounded-0" :value="selectedUser.description">
+                                class="form-control form-control-sm rounded-0">
                             </div>
                         </div>
                     </div>
@@ -218,12 +218,12 @@ export default {
         deletes(){
         },
         ok(){
-
+            alert("저장하시겠습니까?")
         },
     }
 }
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .col-100{
     flex-basis: 100px;
     flex-grow: 0;

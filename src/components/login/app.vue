@@ -1,4 +1,6 @@
 <template>
+<!-- <link rel="stylesheet" href="iziToast.min.css"> -->
+
 <div class="container">
     <div class="login">
         <img src="public/logogo.png" alt=""><br>
@@ -20,13 +22,13 @@
 </template>
 <script>
 export default {
-    name: "LoginApp",
+    name: "login",
     data(){
         return {
             id: "",
             password: ""
         }
-    },
+    }, 
     computed:{
     },
     mounted(){
@@ -48,12 +50,17 @@ export default {
                 id: this.id,
                 password: this.password
             })
-        }
+            .then(()=>{
+                this.$router.push({
+                    name: "usermanage"
+                })
+            })
+        },
     }
 }
-
+//207190 testtest
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .container{
     display: flex;
     min-height: 100vh;

@@ -224,7 +224,7 @@ export default {
     }
 }
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .col-100{
     flex-basis: 100px;
     flex-grow: 0;

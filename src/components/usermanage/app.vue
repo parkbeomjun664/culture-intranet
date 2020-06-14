@@ -1,22 +1,36 @@
-<template>
+<template scoped>
     <div class="container-fluid">
-        <div class="up">
-            <h3 id="h2">사용자 관리
-                <input type="button" class="btn btn-primary col-1"
-                value="조회" id="replay" onClick="history.go(0)">
-            </h3>
+        <div class="up d-flex">
+            <h3 id="h2">사용자 관리</h3>
+            <input type="text" class="form-control ml-auto mr-2" id="gam"
+                placeholder="사용자 ID로 검색하세요."
+                v-model="searchStr">
+            <button class="btn btn-primary" id="jo">
+                조회
+            </button>
+            <div class="pro">
+                <div class="area">
+                    <div class="ic">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="info">
+                        <span id="un">~님</span>
+                        <button id="log">로그아웃</button>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="wholee" id="cols">
             <div class="row" id="rows">
                 <div class="col col-200 pr-0" id="use">
                     <table class="name">
-                        <tr v-for="user in users" :key="user.id" @click="ifm()">
-                            <td>{{user.id}}</td>
-                            <td>{{user.name}}</td>
+                        <tr v-for="report in filteredReports" :key="report.reportId">
+                            <td>{{report.id}}</td>
+                            <td>{{report.name}}</td>
                         </tr>
                     </table>
                     <div id="howmany">
-                        {{users.length}}명의 사용자가 있습니다.
+                        {{reports.length}}명의 사용자가 있습니다.
                     </div>
                 </div>
                 <div class="col">
@@ -36,7 +50,7 @@
                             </div>
                             <div class="col">
                                 <input type="text" readonly="readonly"
-                                class="form-control form-control-sm rounded-0" :value="selectedUser.description">
+                                class="form-control form-control-sm rounded-0" :value="selectedUser.name">
                             </div>
                         </div>
                     </div>
@@ -164,7 +178,7 @@
                             </div>
                             <div class="col">
                                 <input type="date"
-                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly" id="enday"
                                     :value="selectedUser.enterday">
                             </div>
                         </div>
@@ -173,10 +187,10 @@
             </div>
         </div>
             <div class="d-flex flex-row-reverse bd-highlight" id="btns">
-            <button class="btn btn-primary btn-sm col-2" id="smalls" @click="exel()">Exel</button>
-            <button class="btn btn-primary btn-sm col-2" id="small" @click="newps()">등록</button>
-            <button class="btn btn-primary btn-sm col-2" id="small" @click="user()">수정</button>
-            <button class="btn btn-primary btn-sm col-2" id="small" @click="deletes()">삭제</button>
+                <button class="btn btn-primary btn-sm col-2" id="smalls">Exel</button>
+                <button class="btn btn-primary btn-sm col-2" id="small" @click="newps()">등록</button>
+                <button class="btn btn-primary btn-sm col-2" id="small" @click="user()">수정</button>
+                <button class="btn btn-primary btn-sm col-2" id="small" @click="deletes()">삭제</button>
             </div>
     </div>
     
@@ -186,32 +200,33 @@ export default {
     name: "Usermanage",
     data(){
         return {
-            users: [{
-                id: 1001,
+            searchStr: "",
+            reports: [{
+                id: "1001",
                 name: "박범준1"
             },{
-                id: 1002,
+                id: "1002",
                 name: "박범준2"
             },{
-                id: 1003,
+                id: "1003",
                 name: "박범준3"
             },{
-                id: 1004,
+                id: "1004",
                 name: "박범준4"
             },{
-                id: 1005,
+                id: "1005",
                 name: "박범준5"
             },{
-                id: 1006,
+                id: "1006",
                 name: "박범준6"
             },{
-                id: 1007,
+                id: "1007",
                 name: "박범준7"
             },
             ],
-            selectedUser:{
-                id: 1003,
-                name: "박범준2",
+            selectedUser:{ 
+                id: 1001,
+                name: "박범준1",
                 description: "누구누구",
                 group: "해양",
                 password: "parkbeomjun",
@@ -223,13 +238,14 @@ export default {
                 passport: "12341234",
                 birth: "2020-05-30",
                 enterday: "2020-12-12"
-            },
-            
+            }
         }
+    },
+    mounted(){
+        this.$store.dispatch("usermanage/list")
     },
     methods:{
         newps(){
-
             return this.$router.push({
                 name: "enrollment"
             })
@@ -240,21 +256,21 @@ export default {
                 name: "modify"
             })
         },
-
-        ifm(){
-           console.log("Asd")
-        },
         deletes(){
             confirm("위 사용자를 삭제하시겠습니까?")
-        }
+        },
     },
     computed:{
-     
+        filteredReports(){
+            return this.reports.filter(
+                el => el.id.includes(this.searchStr)
+            )
+        }
     }
 
 }
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .col-100{
     flex-basis: 100px;
     flex-grow: 0;
@@ -282,7 +298,7 @@ export default {
 #use{
     border: solid 1px gray;
     margin: 10px 0px 10px 25px;
-    height: 720px;
+    height: 750px;
 }
 td{
     text-align: center;
@@ -298,19 +314,16 @@ td{
     margin: 10px 0px 10px 0px;
 }
 td{
-    padding: 10px 25px 5px 20px;
+    padding: 15px 20px 7px 20px;
 }
 #replay{
     float: right;
-}
-.up{
-    margin: 10px;
 }
 .user{
     height: 150px;
 }
 .explain{
-    height: 10px;
+    height: 590px;
 }
 .col{
     height: 42px;
@@ -326,7 +339,33 @@ td{
     height: 40px;
     margin: 0px 0px 0px 0px;
 }
-.name{
-    padding: 0px 0px 0px 0px; 
+.up{
+    margin: 0.5rem;
+}
+#gam{
+    width: 50%;
+}
+.up{
+    margin: 0.8rem;
+    margin-bottom: 1.2rem;
+}
+#log{
+    border-radius: 14px;
+    font-size: 11px;
+    color: #fff;
+    cursor: pointer;
+    padding: 6px 10px 6px 11px;
+    text-decoration: none;
+    border: none;
+    background-color: #ccd0d4;
+}
+.area{
+    display: flex;
+}
+.pro{
+    padding: 0px 20px 0px 20px;
+}
+.info{
+    padding: 0px 0px 0px 10px;
 }
 </style>

@@ -1,13 +1,15 @@
 <template>
-    <div>
-        
+    <div class="container">
+        <h1>미개발</h1>
     </div>
 </template>
 <script>
 export default {
     name: "freechart",
     data(){
-        return{ }
+        return{
+
+        }
     },
     methods:{
 

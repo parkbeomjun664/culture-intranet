@@ -34,7 +34,7 @@
                     <a href="http://127.0.0.1:5500/dist/#/dormitory" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
-                                <i class="fas fa-list-alt"></i>
+                                <i class="fas fa-hotel"></i>
                             </div>
                             <div class="flex-grow-1">
                                 기숙사 입주 현황 리스트
@@ -51,7 +51,7 @@
                                 <i class="fas fa-chart-bar"></i>
                             </div>
                             <div class="flex-grow-1">
-                                무료버전 MS-CHART 이용 차트현황
+                                무료버전 MS-CHART
                             </div>
                         </div>
                     </a>
@@ -71,15 +71,15 @@
                     </a>
                 </div>
             </li>
-             <li>
+              <li>
                 <div class="whole">
-                    <a href="https://naver.com" style="text-decoration: none">
+                    <a href="http://127.0.0.1:5500/dist/#/volunteer" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
-                                <i class="fas fa-bars"></i>
+                                <i class="fas fa-people-carry"></i>
                             </div>
                             <div class="flex-grow-1">
-                                메뉴2
+                                자원봉사 현황
                             </div>
                         </div>
                     </a>
@@ -93,7 +93,6 @@
 export default {
     name: "SideNav",
     methods:{
-        
     }
 }
 </script>

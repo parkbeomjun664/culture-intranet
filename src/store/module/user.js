@@ -12,26 +12,24 @@ const actions = {
         .then((response)=>{
             if(response.status === 200){
                 alert("로그인 성공");
-                console.log(response.headers)
             }
-        }, ()=>{
-            alert("로그인 실패");
+        }, (err)=>{
+            throw err;
         })
     },
     check({ commit }){
         return axios.get("/auth/check")
         .then((response)=>{
             if(response.status === 200){
-                console.log(response.data)
+                return response.data;
             }
         })
     },
     
 }
 
-const mutations = {
-
-
+const mutations = { 
+    
 }
 
 export default {
