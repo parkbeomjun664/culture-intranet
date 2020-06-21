@@ -15,18 +15,18 @@
                     </div>
                     <div class="info">
                         <span id="un">~님</span>
-                        <button id="log">로그아웃</button>
+                        <button id="log" @click="logout()">로그아웃</button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="wholee" id="cols">
             <div class="row" id="rows">
-                <div class="col col-200 pr-0" id="use">
+                <div class="col col-2" id="use">
                     <table class="name">
                         <tr v-for="report in filteredReports" :key="report.reportId">
-                            <td>{{report.id}}</td>
-                            <td>{{report.name}}</td>
+                            <td class="one">{{report.id}}</td>
+                            <td class="two">{{report.name}}</td>
                         </tr>
                     </table>
                     <div id="howmany">
@@ -36,7 +36,16 @@
                 <div class="col">
                     <div class="user">
                         <div class="row my-2">
-                            <div class="col col-100 pr-0">
+                            <div class="col col-3 pr-0">
+                                조직부서 
+                            </div>
+                            <div class="col">
+                                <input type="text" readonly="readonly"
+                                class="form-control form-control-sm rounded-0" :value="selectedUser.name">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0">
                                 사용자 ID
                             </div>
                             <div class="col">
@@ -45,7 +54,7 @@
                             </div>
                         </div>
                         <div class="row my-2">
-                            <div class="col col-100 pr-0">
+                            <div class="col col-3 pr-0">
                                 사용자명 
                             </div>
                             <div class="col">
@@ -57,8 +66,8 @@
 
                     <div class="explain">
                         <div class="row my-2">
-                            <div class="col col-100 pr-0">
-                                비밀번호
+                            <div class="col col-3 pr-0">
+                                암호
                             </div>
                             <div class="col">
                                 <input type="password"
@@ -67,8 +76,8 @@
                             </div>
                         </div>
                          <div class="row my-2">
-                            <div class="col col-100 pr-0">
-                                그룹
+                            <div class="col col-3 pr-0">
+                                암호변경권한
                             </div>
                             <div class="col">
                                 <input type="text" 
@@ -77,7 +86,80 @@
                             </div>
                         </div>
                         <div class="row my-2">
-                            <div class="col col-100 pr-0">
+                            <div class="col col-3 pr-0">
+                                사용자 권한그룹
+                            </div>
+                            <div class="col">
+                                <input type="date"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly" id="enday"
+                                    :value="selectedUser.enterday">
+                            </div>
+                        </div>
+                         <div class="row my-2">
+                            <div class="col col-3 pr-0">
+                                주소
+                            </div>
+                            <div class="col">
+                                <input type="text"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.country">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0">
+                                핸드폰
+                            </div>
+                            <div class="col">
+                                <input type="date"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.registered">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0">
+                                집전화
+                            </div>
+                            <div class="col">
+                                <input type="text"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.phonenb"
+                                   >
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0">
+                                기타연락처
+                            </div>
+                            <div class="col">
+                                <input type="text" 
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.passport"
+                                    >
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0">
+                                입사일
+                            </div>
+                            <div class="col">
+                                <input type="date"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly"
+                                    :value="selectedUser.birth">
+                            </div>
+                        </div>
+                       <div class="row my-2">
+                            <div class="col col-3 pr-0">
+                                퇴사일 
+                            </div>
+                            <div class="col-5">
+                               <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="inlineCheckbox1" value="option1">
+                                    <label class="form-check-label" for="inlineCheckbox1">입주</label>
+                                    </div>
+                                </div>                          
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0">
                                 이메일
                             </div>
                             <div class="col a">
@@ -88,93 +170,11 @@
                                     </div>
                                     <input type="text" class="form-control form-control-sm rounded-0 col-6" aria-label="Username" aria-describedby="basic-addon1" readonly="readonly" :value="selectedUser.behindemail">
                                 </div>
-                            </div>
-                        </div>
-                           <div class="row my-2">
-                            <div class="col col-100 pr-0" >
-                                성별
-                            </div>
-                                <div class="col-5">
-                                    <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3" disabled>
-                                    <label class="form-check-label" for="inlineRadio3">남성</label>
-                                </div>
-                                </div>
-                                <div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
-                                        <label class="form-check-label" for="exampleRadios1">
-                                            여성
-                                        </label>
-                                    </div>
-                                </div>                           
-                            </div>
-                         <div class="row my-2">
-                            <div class="col col-100 pr-0">
-                                국적
-                            </div>
-                            <div class="col">
-                                <input type="text"
-                                    class="form-control form-control-sm rounded-0" readonly="readonly"
-                                    :value="selectedUser.country">
-                            </div>
+                            </div>                            
                         </div>
                         <div class="row my-2">
-                            <div class="col col-100 pr-0">
-                                등록 일자
-                            </div>
-                            <div class="col">
-                                <input type="date"
-                                    class="form-control form-control-sm rounded-0" readonly="readonly"
-                                    :value="selectedUser.registered">
-                            </div>
-                        </div>
-                        <div class="row my-2">
-                            <div class="col col-100 pr-0">
-                                핸드폰 번호
-                            </div>
-                            <div class="col">
-                                <input type="text"
-                                    class="form-control form-control-sm rounded-0" readonly="readonly"
-                                    :value="selectedUser.phonenb"
-                                   >
-                            </div>
-                        </div>
-                        <div class="row my-2">
-                            <div class="col col-100 pr-0">
-                                여권 번호
-                            </div>
-                            <div class="col">
-                                <input type="text" 
-                                    class="form-control form-control-sm rounded-0" readonly="readonly"
-                                    :value="selectedUser.passport"
-                                    >
-                            </div>
-                        </div>
-                        <div class="row my-2">
-                            <div class="col col-100 pr-0">
-                                생년 월 일
-                            </div>
-                            <div class="col">
-                                <input type="date"
-                                    class="form-control form-control-sm rounded-0" readonly="readonly"
-                                    :value="selectedUser.birth">
-                            </div>
-                        </div>
-                       <div class="row my-2">
-                            <div class="col col-100 pr-0">
-                                쉼터 입주 
-                            </div>
-                            <div class="col-5">
-                               <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="checkbox" id="inlineCheckbox1" value="option1">
-                                    <label class="form-check-label" for="inlineCheckbox1">입주</label>
-                                    </div>
-                                </div>                          
-                        </div>
-                        <div class="row my-2">
-                            <div class="col col-100 pr-0">
-                                입주일
+                            <div class="col col-3 pr-0">
+                                생일
                             </div>
                             <div class="col">
                                 <input type="date"
@@ -182,6 +182,65 @@
                                     :value="selectedUser.enterday">
                             </div>
                         </div>
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0" >
+                                성별
+                            </div>
+                                <div class="col-5">
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3" disabled>
+                                    <label class="form-check-label" for="inlineRadio3">남성</label>
+                                    </div>
+                                </div>
+                            <div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
+                                    <label class="form-check-label" for="exampleRadios1">
+                                        여성
+                                    </label>
+                                </div>
+                            </div>                           
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0">
+                                생성자 ID
+                            </div>
+                            <div class="col">
+                                <input type="date"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly" id="enday"
+                                    :value="selectedUser.enterday">
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0">
+                                생성시간
+                            </div>
+                            <div class="col">
+                                <input type="date"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly" id="enday"
+                                    :value="selectedUser.enterday">
+                            </div>
+                        </div> 
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0">
+                                업데이트 ID
+                            </div>
+                            <div class="col">
+                                <input type="date"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly" id="enday"
+                                    :value="selectedUser.enterday">
+                            </div>
+                        </div> 
+                        <div class="row my-2">
+                            <div class="col col-3 pr-0">
+                                업데이트 시간
+                            </div>
+                            <div class="col">
+                                <input type="date"
+                                    class="form-control form-control-sm rounded-0" readonly="readonly" id="enday"
+                                    :value="selectedUser.enterday">
+                            </div>
+                        </div>                                                                      
                     </div>
                 </div>
             </div>
@@ -196,6 +255,9 @@
     
 </template>
 <script>
+import iziToast from 'izitoast';
+import axios from '../../js/axios';
+
 export default {
     name: "Usermanage",
     data(){
@@ -238,13 +300,20 @@ export default {
                 passport: "12341234",
                 birth: "2020-05-30",
                 enterday: "2020-12-12"
-            }
+            },
+
         }
     },
     mounted(){
         this.$store.dispatch("usermanage/list")
     },
     methods:{
+        logout(){
+            
+            return this.$router.push({
+                name: "login"
+            })
+        },
         newps(){
             return this.$router.push({
                 name: "enrollment"
@@ -257,7 +326,35 @@ export default {
             })
         },
         deletes(){
-            confirm("위 사용자를 삭제하시겠습니까?")
+            iziToast.question({
+                timeout: 20000,
+                close: false,
+                overlay: true,
+                displayMode: 'once',
+                id: 'question',
+                zindex: 999,
+                title: '삭제',
+                message: '위 사용자를 삭제하시겠습니까?',
+                position: 'center',
+                buttons: [
+                    ['<button><b>YES</b></button>', function (instance, toast) {
+            
+                        instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+            
+                    }, true],
+                    ['<button>NO</button>', function (instance, toast) {
+            
+                        instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+            
+                    }],
+                ],
+                onClosing: function(instance, toast, closedBy){
+                    console.info('Closing | closedBy: ' + closedBy);
+                },
+                onClosed: function(instance, toast, closedBy){
+                    console.info('Closed | closedBy: ' + closedBy);
+                }
+});
         },
     },
     computed:{
@@ -287,22 +384,23 @@ export default {
 }
 .explain,.user{
     border: solid 1px gray;
-    padding: 25px;
-    margin: 10px;
+    padding: 10px 25px 3px 25px;
+    margin: 5px;
 }
 #cols{
     border: solid 1px gray;
     padding: 0px 0px 0px 0px;
-    margin: 10px;
+    margin: 5px;
 }
 #use{
     border: solid 1px gray;
-    margin: 10px 0px 10px 25px;
-    height: 750px;
+    margin: 5px 0px 5px 25px;
+    height: 796px;
 }
 td{
     text-align: center;
     border-bottom: solid 1px gray;
+    width: 150px;
 }
 #howmany{
     text-align: center;
@@ -313,9 +411,6 @@ td{
 #rows{
     margin: 10px 0px 10px 0px;
 }
-td{
-    padding: 15px 20px 7px 20px;
-}
 #replay{
     float: right;
 }
@@ -323,10 +418,10 @@ td{
     height: 150px;
 }
 .explain{
-    height: 590px;
+    height: 640px;
 }
 .col{
-    height: 42px;
+    height: 30px;
 }
 #btns{
     margin: 10px;
@@ -363,9 +458,22 @@ td{
     display: flex;
 }
 .pro{
-    padding: 0px 20px 0px 20px;
+    padding: 0px 20px 0px 30px;
 }
 .info{
     padding: 0px 0px 0px 10px;
+}
+.one{
+    padding: 5px 20px 5px 20px;
+}
+.two{
+    padding: 5px 20px 5px 0px;
+}
+#un{
+    padding: 0px 10px 0px 0px;
+}
+i{
+    height: 20px;
+    width: 20px;
 }
 </style>

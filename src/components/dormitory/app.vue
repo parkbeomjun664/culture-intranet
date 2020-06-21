@@ -15,7 +15,7 @@
                     <tr class="table-active">
                         <th scope="col"></th>
                         <th scope="col" @click="sort('edate')">
-                            입주 일자
+                            조직부서
                             <i v-if="sortKey == 'edate'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -23,7 +23,7 @@
                             }"></i>
                         </th> 
                         <th scope="col" @click="sort('countrys')">
-                            국적
+                            입주자 ID
                             <i v-if="sortKey == 'countrys'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -31,7 +31,7 @@
                             }"></i>
                         </th> 
                         <th scope="col" @click="sort('ids')">
-                            ID
+                            숙소코드
                             <i v-if="sortKey == 'ids'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -39,7 +39,7 @@
                             }"></i>
                         </th> 
                         <th scope="col" @click="sort('name')">
-                            이름
+                            숙소코드
                             <i v-if="sortKey == 'name'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -47,7 +47,7 @@
                             }"></i>
                         </th>                         
                         <th scope="col" @click="sort('ho')">
-                            호 실
+                            최종 입출입 이력 SEQ
                             <i v-if="sortKey == 'ho'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -55,7 +55,7 @@
                             }"></i>
                         </th> 
                          <th scope="col" @click="sort('explain')">
-                            호 실 설명
+                            여권번호
                             <i v-if="sortKey == 'explain'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -63,7 +63,7 @@
                             }"></i>
                         </th> 
                         <th scope="col" @click="sort('song')">
-                            성별 
+                            처리프로세스
                             <i v-if="sortKey == 'song'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -71,7 +71,7 @@
                             }"></i>
                         </th> 
                         <th scope="col" @click="sort('people')">
-                            최대 정원 수
+                            납부비용
                             <i v-if="sortKey == 'people'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -79,7 +79,7 @@
                             }"></i>
                         </th> 
                         <th scope="col" @click="sort('get')">
-                            퇴실 예정일
+                            임시 비용
                             <i v-if="sortKey == 'get'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -87,13 +87,37 @@
                             }"></i>
                         </th> 
                         <th scope="col" @click="sort('passport')">
-                            여권 번호
+                            입주처리 담당자 ID
                             <i v-if="sortKey == 'passport'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
                         </th> 
+                        <th scope="col" @click="sort('passport')">
+                            생성시간
+                            <i v-if="sortKey == 'passport'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th> 
+                        <th scope="col" @click="sort('passport')">
+                            입주 현황
+                            <i v-if="sortKey == 'passport'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>     
+                        <th scope="col" @click="sort('passport')">
+                            작업자코드
+                            <i v-if="sortKey == 'passport'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>                                                                                                                     
                     </tr>
                 </thead>
                 <tbody>

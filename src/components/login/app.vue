@@ -19,8 +19,11 @@
             @click="login">로그인</button>
     </div>
 </div>
+
 </template>
 <script>
+import iziToast from 'izitoast';
+
 export default {
     name: "login",
     data(){
@@ -30,10 +33,20 @@ export default {
         }
     }, 
     computed:{
+        
     },
     mounted(){
+        iziToast.info({
+            timeout: '3000',
+            position: 'topLeft',
+            title: 'Hello',
+            message: 'Welcome!',
+        });
         this.$store.dispatch("user/check")
         .then(()=>{
+            this.$router.push({
+                name: "usermanage"
+            })
             console.log("LOGGED IN")
         })
         .catch(()=>{
@@ -43,7 +56,13 @@ export default {
     methods:{
        login(){
             if(this.id === "" || this.password === ""){
-                alert("정보를 다 입력해주세요");
+                iziToast.warning({
+                    timeout: '2500',
+                    icon: 'icon-person',
+                    position: 'topCenter',
+                    title: 'Error',
+                    message: '정보를 다 입력해주세요.',
+                });
                 return;
             }
             this.$store.dispatch("user/login", {
@@ -54,6 +73,15 @@ export default {
                 this.$router.push({
                     name: "usermanage"
                 })
+            })
+            .catch(()=>{
+                iziToast.error({
+                    timeout: '3500',
+                    position: 'topRight',
+                    title: 'Error',
+                    message: '아이디와 비밀번호가 일치하지 않습니다.',
+                })
+                console.log("FAIL")
             })
         },
     }

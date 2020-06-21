@@ -269,5 +269,8 @@ th{
     margin: 0.8rem;
     margin-bottom: 1.2rem;
 }
+td{
+    font-size: 15px;
+}
 </style>
 

@@ -12,7 +12,8 @@ import dormitory from '../components/dormitory/app';
 import dentist from '../components/dentist/app';
 import volunteer from '../components/volunteer/app';
 import photo from '../components/photo/app';
-
+import dormitorymt from '../components/dormitorymt/app';
+import shelter from '../components/shelter/app';
 
 const beforeEnter = (to, from, next) => {
     store.dispatch("user/check")
@@ -98,6 +99,20 @@ const router = new VueRouter({
         name:"photo",
         path:"/photo",
         component: photo,
+        beforeEnter,
+        meta: {isFullPage: false}
+    },
+    {   
+        name:"dormitorymt",
+        path:"/dormitorymt",
+        component: dormitorymt,
+        beforeEnter,
+        meta: {isFullPage: false}
+    },
+    {   
+        name:"shelter",
+        path:"/shelter",
+        component: shelter,
         beforeEnter,
         meta: {isFullPage: false}
     }]

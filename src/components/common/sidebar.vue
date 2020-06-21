@@ -6,7 +6,7 @@
                     <a href="http://127.0.0.1:5500/dist/#/usermanage" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
-                                <i class="far fa-address-book"></i>
+                                <i class="far fa-address-card"></i>
                             </div>
                             <div class="flex-grow-1">
                                 사용자 관리
@@ -29,12 +29,26 @@
                     </a>
                 </div>
             </li>
+            <li>
+                <div class="whole">
+                    <a href="http://127.0.0.1:5500/dist/#/dormitorymt" style="text-decoration: none">
+                        <div class="d-flex">
+                            <div class="icon">
+                                <i class="fas fa-hotel"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                기숙사마스터
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </li>
              <li>
                 <div class="whole">
                     <a href="http://127.0.0.1:5500/dist/#/dormitory" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
-                                <i class="fas fa-hotel"></i>
+                                <i class="fas fa-concierge-bell"></i>
                             </div>
                             <div class="flex-grow-1">
                                 기숙사 입주 현황 리스트
@@ -71,8 +85,8 @@
                     </a>
                 </div>
             </li>
-              <li>
-                <div class="whole">
+            <li>
+                <div class="whole" >
                     <a href="http://127.0.0.1:5500/dist/#/volunteer" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
@@ -85,6 +99,20 @@
                     </a>
                 </div>
             </li>
+            <li>
+                <div class="whole" >
+                    <a href="http://127.0.0.1:5500/dist/#/shelter" style="text-decoration: none">
+                        <div class="d-flex">
+                            <div class="icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                쉼터
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </li>            
         </ul> 
     </nav>
 </template>
@@ -93,11 +121,12 @@
 export default {
     name: "SideNav",
     methods:{
+
     }
 }
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 nav[role=sidenav]{
     width: 40px;
     position: fixed;
@@ -147,5 +176,8 @@ a{
 }
 .flex-grow-1{
     padding: 10px;
+}
+div{
+    font-size: 14px;
 }
 </style>

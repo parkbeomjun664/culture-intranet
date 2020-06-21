@@ -1,4 +1,5 @@
 import axios from '../../js/axios';
+import iziToast from 'izitoast';
 
 const state = {
     
@@ -11,7 +12,12 @@ const actions = {
         })
         .then((response)=>{
             if(response.status === 200){
-                alert("로그인 성공");
+                iziToast.success({
+                    timeout: '2200',
+                    position: 'topLeft',
+                    title: 'OK',
+                    message: '로그인 성공',
+                });            
             }
         }, (err)=>{
             throw err;

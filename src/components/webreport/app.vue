@@ -16,7 +16,7 @@
                     <tr class="table-active">
                         <th scope="col"></th>
                         <th scope="col" @click="sort('idss')">
-                            ID
+                            조직부서
                             <i v-if="sortKey == 'idss'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -24,7 +24,7 @@
                                 }"></i>
                         </th>
                         <th scope="col" @click="sort('explains')">
-                            설명
+                            사용자 ID
                             <i v-if="sortKey == 'explains'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -32,7 +32,7 @@
                                 }"></i>
                         </th>
                         <th scope="col" @click="sort('passwords')">
-                            비밀번호
+                            사용자 명
                             <i v-if="sortKey == 'passwords'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -40,7 +40,7 @@
                                 }"></i>
                         </th>
                         <th scope="col" @click="sort('groups')">
-                            그룹
+                            암호
                             <i v-if="sortKey == 'groups'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -48,7 +48,7 @@
                                 }"></i>
                         </th>
                         <th scope="col" @click="sort('emails')">
-                            이메일
+                            암호변경권한
                             <i v-if="sortKey == 'emails'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -56,7 +56,7 @@
                                 }"></i>
                         </th>
                         <th scope="col" @click="sort('mans')">
-                            성별
+                            사용자 권한그룹
                             <i v-if="sortKey == 'mans'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -64,7 +64,7 @@
                                 }"></i>
                         </th>  
                         <th scope="col" @click="sort('country')">
-                            국적
+                            주소
                             <i v-if="sortKey == 'country'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -72,7 +72,7 @@
                                 }"></i>
                         </th>                          
                         <th scope="col" @click="sort('when')">
-                            등록 일자
+                            핸드폰 
                             <i v-if="sortKey == 'when'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -80,7 +80,7 @@
                                 }"></i>
                         </th>   
                         <th scope="col" @click="sort('numbers')">
-                            핸드폰 번호
+                            집전화
                             <i v-if="sortKey == 'numbers'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -88,7 +88,7 @@
                                 }"></i>
                         </th>   
                         <th scope="col" @click="sort('passports')">
-                            여권 번호
+                            기타연락처
                             <i v-if="sortKey == 'passports'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -96,7 +96,7 @@
                                 }"></i>
                         </th>   
                         <th scope="col" @click="sort('births')">
-                            생년 월 일
+                            입사일
                             <i v-if="sortKey == 'births'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
@@ -104,13 +104,68 @@
                                 }"></i>
                         </th>   
                         <th scope="col" @click="sort('eorg')">
-                            생년 월 일
+                            퇴사일
                             <i v-if="sortKey == 'eorg'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                                 }"></i>
-                        </th>   
+                        </th>
+                        <th scope="col" @click="sort('eorg')">
+                            이메일
+                            <i v-if="sortKey == 'eorg'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>  
+                        <th scope="col" @click="sort('eorg')">
+                            생일
+                            <i v-if="sortKey == 'eorg'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>  
+                        <th scope="col" @click="sort('eorg')">
+                            성별
+                            <i v-if="sortKey == 'eorg'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th> 
+                        <th scope="col" @click="sort('eorg')">
+                            생성자 ID
+                            <i v-if="sortKey == 'eorg'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>    
+                        <th scope="col" @click="sort('eorg')">
+                            생성시간
+                            <i v-if="sortKey == 'eorg'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        <th scope="col" @click="sort('eorg')">
+                            업데이트 ID
+                            <i v-if="sortKey == 'eorg'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>  
+                        <th scope="col" @click="sort('eorg')">
+                            업데이트 시간
+                            <i v-if="sortKey == 'eorg'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                                }"></i>
+                        </th>                                                                                                                                                                                                                                    
                     </tr>
                 </thead>
                 <tbody>
@@ -316,6 +371,8 @@ th{
     margin: 0.8rem;
     margin-bottom: 1.2rem;
 }
-
+th{
+    font-size: 13px;
+}
 </style>
 

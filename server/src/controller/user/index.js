@@ -13,6 +13,17 @@ class UserController{
      * @property {String} PASSWORD - 비밀번호 (encrypted)
      */
     /**
+     * @description 유저 목록을 받아온다.
+     */
+    async getAll(){
+        let pool = await getPool();
+        let result = await pool.request()
+                    .query(`SELECT * FROM ${TABLES.user}`);
+
+        return result.recordset;
+    }
+
+    /**
      * @description userId에 해당하는 userInfo를 받아온다.
      * @param {String} userId 
      * @returns {Promise<UserInfo>} userInfo
