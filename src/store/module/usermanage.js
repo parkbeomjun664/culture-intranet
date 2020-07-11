@@ -1,21 +1,18 @@
 import axios from '../../js/axios';
 
 const state = {
-    list: [{
-     
-      }
+    list: [
     ]
 }
 const actions = {
     list({ commit }){
-        return axios.get("/group/list")
+        return axios.get("/user/list")
         .then((response)=>{
             if(response.status === 200){
                 commit("list", response.data.data);
             }
         })
     },
-    
 }
 
 const mutations = {
@@ -29,4 +26,4 @@ export default {
     mutations,
     state,
     namespaced: true
-}
+} 

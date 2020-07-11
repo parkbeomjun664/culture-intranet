@@ -1,7 +1,8 @@
 import axios from '../../js/axios';
 
 const state = {
-    list: []
+    list: [
+    ]
 }
 const actions = {
     list({ commit }){
@@ -12,7 +13,6 @@ const actions = {
             }
         })
     },
-    
 }
 
 const mutations = {

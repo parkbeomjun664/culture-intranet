@@ -48,7 +48,7 @@
                     <a href="http://127.0.0.1:5500/dist/#/dormitory" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
-                                <i class="fas fa-concierge-bell"></i>
+                                <i class="fas fa-door-open"></i>
                             </div>
                             <div class="flex-grow-1">
                                 기숙사 입주 현황 리스트
@@ -104,10 +104,10 @@
                     <a href="http://127.0.0.1:5500/dist/#/shelter" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
-                                <i class="fas fa-building"></i>
+                                <i class="fas fa-book-reader"></i>
                             </div>
                             <div class="flex-grow-1">
-                                쉼터
+                                쉼터 교육 이수 현황
                             </div>
                         </div>
                     </a>

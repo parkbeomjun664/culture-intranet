@@ -13,8 +13,8 @@ const actions = {
         .then((response)=>{
             if(response.status === 200){
                 iziToast.success({
-                    timeout: '2200',
-                    position: 'topLeft',
+                    timeout: '2500',
+                    position: 'bottomLeft',
                     title: 'OK',
                     message: '로그인 성공',
                 });            
@@ -23,8 +23,18 @@ const actions = {
             throw err;
         })
     },
+    
     check({ commit }){
         return axios.get("/auth/check")
+        .then((response)=>{
+            if(response.status === 200){
+                return response.data;
+            }
+        })
+    },
+
+    loogout({ commit }){
+        return axios.get("/auth/logout")
         .then((response)=>{
             if(response.status === 200){
                 return response.data;

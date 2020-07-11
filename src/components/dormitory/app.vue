@@ -1,7 +1,7 @@
 <template scoped>
     <div class="container-fluid">
         <div class="up d-flex">
-            <h3 id="h2">기숙사 입주 현황</h3>          
+            <h3 id="h2">기숙사</h3>          
             <input type="text" class="form-control ml-auto mr-2"
                 placeholder="사용자 ID로 검색하세요"
                 v-model="searchStr">      
@@ -14,125 +14,236 @@
                 <thead>
                     <tr class="table-active">
                         <th scope="col"></th>
-                        <th scope="col" @click="sort('edate')">
-                            조직부서
-                            <i v-if="sortKey == 'edate'" class="fas"
+                        <th scope="col" @click="sort('FACTORY')">
+                            공장
+                            <i v-if="sortKey == 'FACTORY'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
                         </th> 
-                        <th scope="col" @click="sort('countrys')">
-                            입주자 ID
-                            <i v-if="sortKey == 'countrys'" class="fas"
+                        <th scope="col" @click="sort('FLOW')">
+                            FLOW 
+                            <i v-if="sortKey == 'FLOW'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
                         </th> 
-                        <th scope="col" @click="sort('ids')">
-                            숙소코드
-                            <i v-if="sortKey == 'ids'" class="fas"
+                        <th scope="col" @click="sort('LAST_HIST_SEQ')">
+                            LAST_HIST_SEQ
+                            <i v-if="sortKey == 'LAST_HIST_SEQ'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
                         </th> 
-                        <th scope="col" @click="sort('name')">
-                            숙소코드
-                            <i v-if="sortKey == 'name'" class="fas"
+                        <th scope="col" @click="sort('LAST_LOC_TRAN_CODE')">
+                            LAST_LOC_TRAN_CODE
+                            <i v-if="sortKey == 'LAST_LOC_TRAN_CODE'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
-                        </th>                         
-                        <th scope="col" @click="sort('ho')">
-                            최종 입출입 이력 SEQ
-                            <i v-if="sortKey == 'ho'" class="fas"
+                        </th>          
+                        <th scope="col" @click="sort('LAST_LOC_TRAN_TIME')">
+                            LAST_LOC_TRAN_TIME
+                            <i v-if="sortKey == 'LAST_LOC_TRAN_TIME'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
-                        </th> 
-                         <th scope="col" @click="sort('explain')">
-                            여권번호
-                            <i v-if="sortKey == 'explain'" class="fas"
+                        </th>   
+                        <th scope="col" @click="sort('LAST_LOC_TRAN_USER_ID')">
+                            LAST_LOC_TRAN_USER_ID
+                            <i v-if="sortKey == 'LAST_LOC_TRAN_USER_ID'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
-                        </th> 
-                        <th scope="col" @click="sort('song')">
-                            처리프로세스
-                            <i v-if="sortKey == 'song'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th> 
-                        <th scope="col" @click="sort('people')">
-                            납부비용
-                            <i v-if="sortKey == 'people'" class="fas"
+                        </th>                                                                  
+                        <th scope="col" @click="sort('LOC_CMF_1')">
+                            LOC_CMF_1
+                            <i v-if="sortKey == 'LOC_CMF_1'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
                         </th> 
-                        <th scope="col" @click="sort('get')">
-                            임시 비용
-                            <i v-if="sortKey == 'get'" class="fas"
+                         <th scope="col" @click="sort('LOC_CMF_2')">
+                            LOC_CMF_2
+                            <i v-if="sortKey == 'LOC_CMF_2'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
                         </th> 
-                        <th scope="col" @click="sort('passport')">
-                            입주처리 담당자 ID
-                            <i v-if="sortKey == 'passport'" class="fas"
+                        <th scope="col" @click="sort('LOC_CMF_3')">
+                            LOC_CMF_3
+                            <i v-if="sortKey == 'LOC_CMF_3'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
                         </th> 
-                        <th scope="col" @click="sort('passport')">
-                            생성시간
-                            <i v-if="sortKey == 'passport'" class="fas"
+                        <th scope="col" @click="sort('LOC_CMF_4')">
+                           LOC_CMF_4
+                            <i v-if="sortKey == 'LOC_CMF_4'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
                         </th> 
-                        <th scope="col" @click="sort('passport')">
-                            입주 현황
-                            <i v-if="sortKey == 'passport'" class="fas"
+                        <th scope="col" @click="sort('LOC_CMF_5')">
+                            LOC_CMF_5
+                            <i v-if="sortKey == 'LOC_CMF_5'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th> 
+                        <th scope="col" @click="sort('LOC_CMF_6')">
+                            LOC_CMF_6
+                            <i v-if="sortKey == 'LOC_CMF_6'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>      
+                        <th scope="col" @click="sort('LOC_CMF_6')">
+                            LOC_CMF_7
+                            <i v-if="sortKey == 'LOC_CMF_6'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>      
+                        <th scope="col" @click="sort('LOC_CMF_6')">
+                            LOC_CMF_8
+                            <i v-if="sortKey == 'LOC_CMF_6'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>      
+                        <th scope="col" @click="sort('LOC_CMF_6')">
+                            LOC_CMF_9
+                            <i v-if="sortKey == 'LOC_CMF_6'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>      
+                        <th scope="col" @click="sort('LOC_CMF_6')">
+                            LOC_CMF_10
+                            <i v-if="sortKey == 'LOC_CMF_6'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
                         </th>     
-                        <th scope="col" @click="sort('passport')">
-                            작업자코드
-                            <i v-if="sortKey == 'passport'" class="fas"
+                        <th scope="col" @click="sort('LOC_ID')">
+                            LOC_ID
+                            <i v-if="sortKey == 'LOC_ID'" class="fas"
                                 :class="{
                                     'fa-caret-down': sortDirection,
                                     'fa-caret-up': !sortDirection,
                             }"></i>
-                        </th>                                                                                                                     
+                        </th>                              
+                        <th scope="col" @click="sort('LOC_ID')">
+                            LOT_ID
+                            <i v-if="sortKey == 'LOC_ID'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>              
+                        <th scope="col" @click="sort('LOT_IN_TIME')">
+                            LOT_IN_TIME
+                            <i v-if="sortKey == 'LOT_IN_TIME'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>       
+                        <th scope="col" @click="sort('LOT_IN_USER_ID')">
+                            LOT_IN_USER_ID
+                            <i v-if="sortKey == 'LOT_IN_USER_ID'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>     
+                        <th scope="col" @click="sort('MAT_ID')">
+                            MAT_ID
+                            <i v-if="sortKey == 'MAT_ID'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>              
+                        <th scope="col" @click="sort('OPER')">
+                            OPER
+                            <i v-if="sortKey == 'OPER'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>   
+                        <th scope="col" @click="sort('QTY_1')">
+                            QTY_1
+                            <i v-if="sortKey == 'QTY_1'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>         
+                        <th scope="col" @click="sort('QTY_2')">
+                            QTY_2
+                            <i v-if="sortKey == 'QTY_2'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>   
+                        <th scope="col" @click="sort('SEQ')">
+                            SEQ
+                            <i v-if="sortKey == 'SEQ'" class="fas"
+                                :class="{
+                                    'fa-caret-down': sortDirection,
+                                    'fa-caret-up': !sortDirection,
+                            }"></i>
+                        </th>                                                                                                                                                                                                                                                                                                                                                                  
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="report in filteredReports" :key="report.reportId">
-                        <th scope="row" class="web">{{report.reportId}}</th>
-                        <td class="q">{{report.edate}}</td>
-                        <td class="q">{{report.countrys}}</td>
-                        <td class="q">{{report.ids}}</td>
-                        <td class="q">{{report.name}}</td>
-                        <td class="q">{{report.ho}}</td>
-                        <td class="q">{{report.explain}}</td>
-                        <td class="q">{{report.song}}</td>
-                        <td class="q">{{report.people}}</td>
-                        <td class="q">{{report.get}}</td>
-                        <td class="q">{{report.passport}}</td>
+                    <tr v-for="(report, index) in filteredReports" :key="report.reportId">
+                        <th scope="row" class="web">{{index + 1}}</th>
+                        <td class="q">{{report.FACTORY}}</td>
+                        <td class="q">{{report.FLOW}}</td>
+                        <td class="q">{{report.LAST_HIST_SEQ}}</td>
+                        <td class="q">{{report.FACTORY}}</td>
+                        <td class="q">{{report.LAST_LOC_TRAN_CODE}}</td>
+                        <td class="q">{{report.LAST_LOC_TRAN_TIME}}</td>
+                        <td class="q">{{report.LAST_LOC_TRAN_USER_ID}}</td>
+                        <td class="q">{{report.LOC_CMF_1}}</td>
+                        <td class="q">{{report.LOC_CMF_3}}</td>
+                        <td class="q">{{report.LOC_CMF_4}}</td>
+                        <td class="q">{{report.LOC_CMF_5}}</td>
+                        <td class="q">{{report.LOC_CMF_6}}</td>
+                        <td class="q">{{report.LOC_CMF_7}}</td>
+                        <td class="q">{{report.LOC_CMF_8}}</td>
+                        <td class="q">{{report.LOC_CMF_9}}</td>
+                        <td class="q">{{report.LOC_CMF_10}}</td>
+                        <td class="q">{{report.LOC_ID}}</td>
+                        <td class="q">{{report.LOT_ID}}</td>
+                        <td class="q">{{report.LOT_IN_TIME}}</td>
+                        <td class="q">{{report.LOT_IN_USER_ID}}</td>
+                        <td class="q">{{report.MAT_ID}}</td>
+                        <td class="q">{{report.OPER}}</td>
+                        <td class="q">{{report.QTY_1}}</td>
+                        <td class="q">{{report.QTY_2}}</td>
+                        <td class="q">{{report.SEQ}}</td>
                     </tr>
                 </tbody>
             </table>
@@ -140,129 +251,30 @@
     </div>
 </template>
 <script>
+import { mapState } from 'vuex'
+import axios from '../../js/axios';
+
 export default {
     name: "dormitory",
     data(){
         return{ 
             searchStr: "",
-            sortKey: 'idss',
+            sortKey: 'LAST_LOC_TRAN_USER_ID',
             sortDirection: true,
             searchStr: "",
-            reports: [{
-                reportId: 1,
-                edate: "2020-10-12",
-                countrys: "KOREA",
-                ids: "asdddd",
-                name: "나나나",
-                ho: "1-1",
-                explain: "X",
-                song : "남",
-                people : "12",
-                get: "2020-12-12",
-                passport: "123412"
-            },{
-                reportId: 2,
-                edate: "2020-10-12",
-                countrys: "KOREA",
-                ids: "asaddddss",
-                name: "다다다",
-                ho: "1-1",
-                explain: "X",
-                song : "남",
-                people : "12",
-                get: "2020-12-12",
-                passport: "123412"
-            },{
-                reportId: 3,
-                edate: "2020-10-12",
-                countrys: "KOREA",
-                ids: "asdfqw",
-                name: "가가가",
-                ho: "1-1",
-                explain: "X",
-                song : "남",
-                people : "12",
-                get: "2020-12-12",
-                passport: "123412"
-            },{
-                reportId: 4,
-                edate: "2020-10-12",
-                countrys: "KOREA",
-                ids: "asdwe",
-                name: "라라라",
-                ho: "1-1",
-                explain: "X",
-                song : "남",
-                people : "12",
-                get: "2020-12-12",
-                passport: "123412"
-            },{
-                reportId: 5,
-                edate: "2020-10-12",
-                countrys: "KOREA",
-                ids: "asdfqzxc",
-                name: "마마마",
-                ho: "1-1",
-                explain: "X",
-                song : "남",
-                people : "12",
-                get: "2020-12-12",
-                passport: "123412"
-            },{
-                reportId: 6,
-                edate: "2020-10-12",
-                countrys: "KOREA",
-                ids: "asddqwe",
-                name: "나나나",
-                ho: "1-1",
-                explain: "X",
-                song : "남",
-                people : "12",
-                get: "2020-12-12",
-                passport: "123412"
-            },{
-                reportId: 7,
-                edate: "2020-10-12",
-                countrys: "KOREA",
-                ids: "qwer",
-                name: "나나나",
-                ho: "1-1",
-                explain: "X",
-                song : "남",
-                people : "12",
-                get: "2020-12-12",
-                passport: "123412"
-            },{
-                reportId: 8,
-                edate: "2020-10-12",
-                countrys: "KOREA",
-                ids: "vvfea",
-                name: "나나나",
-                ho: "1-1",
-                explain: "X",
-                song : "남",
-                people : "12",
-                get: "2020-12-12",
-                passport: "123412"
-            },{
-                reportId: 9,
-                edate: "2020-10-12",
-                countrys: "KOREA",
-                ids: "vqqvd",
-                name: "나나나",
-                ho: "1-1",
-                explain: "X",
-                song : "남",
-                people : "12",
-                get: "2020-12-12",
-                passport: "123412"
-            },]
+            selectedUser:{},
         }
     },
+    mounted(){
+        this.$store.dispatch("status/list", {})
+    },
     computed:{
+        ...mapState("status", {
+            reports: "list"
+        }),
         filteredReports(){
             return this.reports.filter(
-                el => el.ids.includes(this.searchStr)
+                el => el.LAST_LOC_TRAN_USER_ID.includes(this.searchStr)
             ).sort((a, b)=>{
                 if(this.sortDirection){
                     if(a[this.sortKey] < b[this.sortKey])
@@ -282,6 +294,7 @@ export default {
             })
         }
     },
+
     methods:{
         sort(key){
             if(this.sortKey == key){

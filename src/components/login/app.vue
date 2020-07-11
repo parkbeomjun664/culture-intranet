@@ -86,7 +86,6 @@ export default {
         },
     }
 }
-//207190 testtest
 </script>
 <style lang="scss" scoped>
 .container{

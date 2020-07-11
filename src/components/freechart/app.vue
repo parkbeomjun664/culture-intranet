@@ -4,16 +4,15 @@
     </div>
 </template>
 <script>
+import ApexCharts from 'apexcharts'
+
 export default {
     name: "freechart",
-    data(){
-        return{
+    
 
-        }
-    },
-    methods:{
 
-    }
+
+    
 }
 </script>
 <style lang="scss">

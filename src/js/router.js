@@ -4,9 +4,7 @@ import store from '../store/index';
 
 import login from '../components/login/app';
 import Usermanage from '../components/usermanage/app';
-import Modify from '../components/usermanage/modify';
 import webreport from '../components/webreport/app';
-import enrollment from '../components/usermanage/enrollment';
 import freechart from '../components/freechart/app';
 import dormitory from '../components/dormitory/app';
 import dentist from '../components/dentist/app';
@@ -47,23 +45,9 @@ const router = new VueRouter({
         meta: {isFullPage: false}
     },
     {   
-        name:"modify",
-        path:"/modify",
-        component: Modify,
-        beforeEnter,
-        meta: {isFullPage: false}
-    },
-    {   
         name:"webreport",
         path:"/webreport",
         component: webreport,
-        beforeEnter,
-        meta: {isFullPage: false}
-    },
-    {   
-        name:"enrollment",
-        path:"/enrollment",
-        component: enrollment,
         beforeEnter,
         meta: {isFullPage: false}
     },
