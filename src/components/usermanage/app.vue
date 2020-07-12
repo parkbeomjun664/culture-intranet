@@ -80,6 +80,7 @@
 import iziToast from 'izitoast';
 import axios from '../../js/axios';
 import { mapState } from 'vuex'
+
 export default {
     name: "Usermanage",
     data(){
@@ -108,11 +109,12 @@ export default {
     },
     mounted(){
         this.$store.dispatch("usermanage/list", {})
+        //store: 어플리케이션에서 관리하는 데이터 저장소
     },
     methods:{
         valueTrans(T, ty){
             let value = T;
-            if(!value || value === "-") return "-";
+            if(!value || value === "") return "-";
             if(ty == "date"){
                 return value.slice(0, 4)+ "-" + value.slice(4, 6) + "-" + value.slice(6);
             } else {
@@ -124,38 +126,7 @@ export default {
                 return this.$router.push({
                 name: "login"
             })
-        },
-        deletes(){
-            iziToast.question({
-                timeout: 20000,
-                close: false,
-                overlay: true,
-                displayMode: 'once',
-                id: 'question',
-                zindex: 999,
-                title: '삭제',
-                message: '위 사용자를 삭제하시겠습니까?',
-                position: 'center',
-                buttons: [
-                    ['<button><b>YES</b></button>', function (instance, toast) {
-            
-                        instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
-            
-                    }, true],
-                    ['<button>NO</button>', function (instance, toast) {
-            
-                        instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
-            
-                    }],
-                ],
-                onClosing: function(instance, toast, closedBy){
-                    console.info('Closing | closedBy: ' + closedBy);
-                },
-                onClosed: function(instance, toast, closedBy){
-                    console.info('Closed | closedBy: ' + closedBy);
-                }
-            });
-
+            //vue router: 웹 페이지간의 이동 방법
         },
     },
     computed:{
@@ -167,6 +138,7 @@ export default {
         ...mapState("usermanage", {
             reports: "list"
         })
+        // ...mapState: Vuex에 선언한 state 속성을 뷰 컴포넌트에 더 쉽게 연결해 주는 헬퍼
     }
 }
 </script>

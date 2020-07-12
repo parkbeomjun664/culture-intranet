@@ -1,4 +1,5 @@
 import Vue from 'vue';
+//vue: 두 시스템 사에에서 정보를 주고받는 경계면을 만들기 위한 미래의 웹기술
 import VueRouter from 'vue-router';
 import store from '../store/index';
 

@@ -1,4 +1,4 @@
-import axios from '../../js/axios';
+import axios from '../../js/axios'; //axios: 현재 가장 성공적인 HTTP 클라이언트 라이브러리 
 import iziToast from 'izitoast';
 
 const state = {
@@ -18,10 +18,10 @@ const actions = {
                     title: 'OK',
                     message: '로그인 성공',
                 });            
-            }
+            }//auth/login 에 post가 성공했을때
         }, (err)=>{
             throw err;
-        })
+        })//오류 처리
     },
     
     check({ commit }){
@@ -32,15 +32,16 @@ const actions = {
             }
         })
     },
+    //commit: mutation 그룹에 속한 메소드를 실행
 
-    loogout({ commit }){
-        return axios.get("/auth/logout")
-        .then((response)=>{
-            if(response.status === 200){
-                return response.data;
-            }
-        })
-    },
+    // loogout({ commit }){
+    //     return axios.get("/auth/logout")
+    //     .then((response)=>{
+    //         if(response.status === 200){
+    //             return response.data;
+    //         }
+    //     })
+    // },
     
 }
 

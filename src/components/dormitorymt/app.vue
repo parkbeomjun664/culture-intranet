@@ -216,7 +216,6 @@ export default {
             searchStr: "",
             sortKey: 'CREATE_USER_ID',
             sortDirection: true,
-            searchStr: "",
             selectedUser:{},
         }
     },
@@ -228,8 +227,11 @@ export default {
             reports: "list"
         }),
         filteredReports(){
-            return this.reports.filter(
+            return this.reports.filter(   //{filter(-인자-)}호출문
                 el => el.CREATE_USER_ID.includes(this.searchStr)
+                //el => (return 생략) el.CREATE~
+                //includes this.searchStr이 포함되어있을땐 true
+                //아닐땐 false 판단
             ).sort((a, b)=>{
                 if(this.sortDirection){
                     if(a[this.sortKey] < b[this.sortKey])
@@ -238,6 +240,10 @@ export default {
                         return 0;
                     else
                         return 1;
+                        //a, b : 데이터 배열중 임의로 두 개 정함
+                        //sort 정렬 함수 return -1일땐 a가 b보다 앞에 정렬
+                        //return이 0일때 a와 b가 똑같이 정렬
+                        //return이 1일때 b가 a보다 앞에 정렬
                 } else{
                     if(a[this.sortKey] < b[this.sortKey])
                         return 1;
@@ -249,7 +255,6 @@ export default {
             })
         }
     },
-
     methods:{
         sort(key){
             if(this.sortKey == key){

@@ -135,8 +135,9 @@ nav[role=sidenav]{
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
     background-color: ghostwhite;
     overflow-x: hidden;
+    //내용이 넘칠때 내용이 잘림. 스크롤바가 나타나지 않음
     z-index: 100;
-
+    //해당 엘리먼트의 z축 상의 위치를 나타내어 준다.
     &:hover{
         width: 200px;
     }
@@ -148,6 +149,7 @@ nav[role=sidenav]{
     li{
         width: 160px;
         word-break: keep-all;
+        //줄이 넘어갈때 단어를 자르는 것
         padding: 15px 0;
         list-style: none;
         cursor: pointer;
