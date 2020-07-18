@@ -2,7 +2,7 @@
     <div class="container-fluid">
         <div class="up d-flex">
             <h3 id="h2">사용자 현황 리스트</h3>          
-            <input type="text" class="form-control ml-auto mr-2"
+            <input type="text" class="form-control ml-auto mr-2" id="qw"
                 placeholder="사용자 ID로 검색하세요"
                 v-model="searchStr">      
             <button class="btn btn-primary">
@@ -10,9 +10,9 @@
             </button>
         </div>
         <div>
-            <table id="report" class="table table-bordered">
+            <table id="report" class="table table-striped">
                 <thead>
-                    <tr class="table-active">
+                    <tr class="table-Secondary">
                         <th scope="col"></th>
                         <th scope="col" @click="sort('CREATE_TIME')">
                             생성시간
@@ -185,5 +185,11 @@ th{
 }
 .form-control{
     width: 50%;
+}
+h3{
+    font-weight: bold;
+}
+#qw{
+    height: 41px;
 }
 </style>

@@ -2,7 +2,7 @@
     <div class="container-fluid">
         <div class="up d-flex">
             <h3 id="h2">치과 치료 현황</h3>          
-            <input type="text" class="form-control ml-auto mr-2"
+            <input type="text" class="form-control ml-auto mr-2" id="z"
                 placeholder="사용자 ID로 검색하세요"
                 v-model="searchStr">      
             <button class="btn btn-primary">
@@ -10,9 +10,9 @@
             </button>
         </div>
         <div>
-            <table id="report" class="table table-bordered text-center">
+            <table id="report" class="table table-striped">
                 <thead>
-                    <tr class="table-active">
+                    <tr class="table-Secondary">
                         <th scope="col"></th>
                          <th scope="col" @click="sort('id')">
                             사용자 ID
@@ -257,6 +257,15 @@ export default {
 }
 td{
     vertical-align: middle;
+}
+#z{
+    height: 41px;
+}
+h3{
+    font-weight: bold;
+}
+table{
+    text-align: center;
 }
 </style>
 

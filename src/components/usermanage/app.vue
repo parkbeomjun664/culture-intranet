@@ -14,7 +14,7 @@
                         <i class="fas fa-user"></i>
                     </div>
                     <div class="info">
-                        <span id="un">장차수 님</span>
+                        <span id="un">{{userInfo.userDesc}} 님</span>
                         <button id="log" @click="logout()">로그아웃</button>
                     </div>
                 </div>
@@ -74,8 +74,6 @@
         </div>
     </div>
 </template>
-  <script src="https://unpkg.com/vue/dist/vue.js"></script>
-  <script src="https://unpkg.com/vue-cookies@1.7.0/vue-cookies.js"></script>
 <script>
 import iziToast from 'izitoast';
 import axios from '../../js/axios';
@@ -137,7 +135,8 @@ export default {
         },
         ...mapState("usermanage", {
             reports: "list"
-        })
+        }),
+        ...mapState("user", ["userInfo"])
         // ...mapState: Vuex에 선언한 state 속성을 뷰 컴포넌트에 더 쉽게 연결해 주는 헬퍼
     }
 }
@@ -168,7 +167,7 @@ export default {
 }
 td{
     text-align: center;
-    border-bottom: solid 1px black;
+    border-bottom: solid 1px rgb(160, 159, 159);
 }
 #howmany{
     text-align: center;
@@ -207,6 +206,7 @@ td{
 }
 #gam{
     width: 50%;
+    height: 41px;
     background-color: white;
 }
 .up{
@@ -259,5 +259,8 @@ td{
 }
 .form-control{
     background-color: #fafafa;
+}
+h3{
+    font-weight: bold;
 }
 </style>

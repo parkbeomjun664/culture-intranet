@@ -2,8 +2,9 @@ import axios from '../../js/axios'; //axios: 현재 가장 성공적인 HTTP 클
 import iziToast from 'izitoast';
 
 const state = {
-    
+    userInfo: null
 }
+
 const actions = {
     login({ commit }, { id, password }){
         return axios.post("/auth/login", {
@@ -17,7 +18,7 @@ const actions = {
                     position: 'bottomLeft',
                     title: 'OK',
                     message: '로그인 성공',
-                });            
+                });
             }//auth/login 에 post가 성공했을때
         }, (err)=>{
             throw err;
@@ -28,6 +29,7 @@ const actions = {
         return axios.get("/auth/check")
         .then((response)=>{
             if(response.status === 200){
+                commit("userInfo", response.data.data)
                 return response.data;
             }
         })
@@ -46,7 +48,9 @@ const actions = {
 }
 
 const mutations = { 
-    
+    userInfo(state, userInfo){
+        state.userInfo = userInfo;
+    }
 }
 
 export default {

@@ -23,7 +23,8 @@ const mutations = {
     }
 }
 //mutations: state의 값 변경하는 함수
-//mutations으로 state를 변경하는 이유: 여러개의 component 에서 state값을 변경하면 추적하기가 어렵다.
+//mutations으로 state를 변경하는 이유
+//: 여러개의 component 에서 state값을 변경하면 추적하기가 어렵다.
 export default {
     actions,
     mutations,

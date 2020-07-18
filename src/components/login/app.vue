@@ -82,7 +82,7 @@ export default {
                 })
             })
             .catch(()=>{
-                iziToast.error({
+                iziToast.error({ 
                     timeout: '3500',
                     position: 'topRight',
                     title: 'Error',

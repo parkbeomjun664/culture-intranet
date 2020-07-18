@@ -67,7 +67,7 @@ const router = new VueRouter({
         meta: {isFullPage: false}
     },
     {   
-        name:"dendist",
+        name:"dentist",
         path:"/dentist",
         component: dentist,
         beforeEnter,

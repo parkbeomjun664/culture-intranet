@@ -2,7 +2,7 @@
     <div class="container-fluid">
         <div class="up d-flex">
             <h3 id="h2">쉼터</h3>          
-            <input type="text" class="form-control ml-auto mr-2"
+            <input type="text" class="form-control ml-auto mr-2" id="as"
                 placeholder="사용자 코드로 검색하세요"
                 v-model="searchStr"
                 >      
@@ -11,9 +11,9 @@
             </button>
         </div>
         <div>
-            <table id="report" class="table table-bordered">
+            <table id="report" class="table table-striped">
                 <thead>
-                    <tr class="table-active">
+                    <tr class="table-Secondary">
                         <th scope="col"></th>
                         <th scope="col" @click="sort('code')">
                             자원봉사자 코드
@@ -271,6 +271,12 @@ th{
 }
 td{
     font-size: 15px;
+}
+h3{
+    font-weight: bold;
+}
+#as{
+    height: 41px;
 }
 </style>
 

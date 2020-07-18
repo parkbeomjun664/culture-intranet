@@ -2,7 +2,11 @@
     <nav role="sidenav">
         <ul>
             <li>
-                <div class="whole">
+                <div class="whole"
+                    :class="{
+                        active: $route.name == 'usermanage'
+                        //route.name이 usermange인 것을 active
+                    }">
                     <a href="http://127.0.0.1:5500/dist/#/usermanage" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
@@ -16,7 +20,10 @@
                 </div>
             </li>
             <li>
-                <div class="whole">
+                <div class="whole"
+                    :class="{
+                        active: $route.name == 'webreport'
+                    }">
                     <a href="http://127.0.0.1:5500/dist/#/webreport" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
@@ -30,7 +37,10 @@
                 </div>
             </li>
             <li>
-                <div class="whole">
+                <div class="whole"
+                    :class="{
+                        active: $route.name == 'dormitorymt'
+                    }">
                     <a href="http://127.0.0.1:5500/dist/#/dormitorymt" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
@@ -44,7 +54,10 @@
                 </div>
             </li>
              <li>
-                <div class="whole">
+                <div class="whole"
+                    :class="{
+                        active: $route.name == 'dormitory'
+                    }">                
                     <a href="http://127.0.0.1:5500/dist/#/dormitory" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
@@ -58,7 +71,10 @@
                 </div>
             </li>
              <li>
-                <div class="whole">
+                <div class="whole"
+                    :class="{
+                        active: $route.name == 'freechart'
+                    }">                
                     <a href="http://127.0.0.1:5500/dist/#/freechart" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
@@ -72,7 +88,10 @@
                 </div>
             </li>
              <li>
-                <div class="whole">
+                <div class="whole"
+                    :class="{
+                        active: $route.name == 'dentist'
+                    }">
                     <a href="http://127.0.0.1:5500/dist/#/dentist" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
@@ -86,7 +105,10 @@
                 </div>
             </li>
             <li>
-                <div class="whole" >
+                <div class="whole"
+                    :class="{
+                        active: $route.name == 'volunteer'
+                    }"> 
                     <a href="http://127.0.0.1:5500/dist/#/volunteer" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
@@ -100,7 +122,10 @@
                 </div>
             </li>
             <li>
-                <div class="whole" >
+                <div class="whole"
+                    :class="{
+                        active: $route.name == 'shelter'
+                    }">
                     <a href="http://127.0.0.1:5500/dist/#/shelter" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
@@ -116,12 +141,10 @@
         </ul> 
     </nav>
 </template>
-<script src="https://kit.fontawesome.com/cd82cdc07c.js" crossorigin="anonymous"></script>
 <script>
 export default {
     name: "SideNav",
     methods:{
-
     }
 }
 </script>
@@ -139,7 +162,7 @@ nav[role=sidenav]{
     z-index: 100;
     //해당 엘리먼트의 z축 상의 위치를 나타내어 준다.
     &:hover{
-        width: 200px;
+        width: 240px;
     }
     ul{
         list-style: none;
@@ -147,39 +170,35 @@ nav[role=sidenav]{
         margin: 0;
     }
     li{
-        width: 160px;
+        width: 240px;
         word-break: keep-all;
         //줄이 넘어갈때 단어를 자르는 것
-        padding: 15px 0;
+        padding: 1rem 0;
         list-style: none;
         cursor: pointer;
-    }
-    li:hover{
+
         .whole{
-            background-color: rgba(170, 169, 169, 0.1);
+            &.active{
+                font-weight: bold;
+
+            }
+            .icon{
+                width: 40px;
+                flex-basis: 40px;
+                text-align: center;
+                font-size: 1.1rem;
+
+                i{
+                    line-height: 24px;
+                }
+            }
         }
     }
-    .icon{
-        width: 40px;
-        flex-basis: 40px;
-        text-align: center;
-        font-size: 1.1rem;
-        padding: 15px;
+    li:hover{
+        background-color: rgba(170, 169, 169, 0.1);
     }
 }
 a{
     color: black;
-}
-.usmg{
-    padding: 10px;
-}
-.whole{
-    display: flex;
-}
-.flex-grow-1{
-    padding: 10px;
-}
-div{
-    font-size: 14px;
 }
 </style>
