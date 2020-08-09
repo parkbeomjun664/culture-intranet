@@ -126,8 +126,8 @@ button{
     height: 60px;
     font-size: 20px;
     box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.2);
-    border: solid 1px rgb(39, 33, 116);
-    background-color: rgb(39, 33, 116);
+    border: solid 1px rgb(73, 66, 175);
+    background-color: rgb(73, 66, 175);
     &:hover{background-color: rgb(39, 33, 116);}
 }
 ::placeholder{

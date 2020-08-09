@@ -22,23 +22,6 @@
             <li>
                 <div class="whole"
                     :class="{
-                        active: $route.name == 'webreport'
-                    }">
-                    <a href="http://127.0.0.1:5500/dist/#/webreport" style="text-decoration: none">
-                        <div class="d-flex">
-                            <div class="icon">
-                                <i class="fas fa-th-list"></i>
-                            </div>
-                            <div class="flex-grow-1">
-                                사용자 현황 리스트
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </li>
-            <li>
-                <div class="whole"
-                    :class="{
                         active: $route.name == 'dormitorymt'
                     }">
                     <a href="http://127.0.0.1:5500/dist/#/dormitorymt" style="text-decoration: none">
@@ -48,23 +31,6 @@
                             </div>
                             <div class="flex-grow-1">
                                 기숙사마스터
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </li>
-             <li>
-                <div class="whole"
-                    :class="{
-                        active: $route.name == 'dormitory'
-                    }">                
-                    <a href="http://127.0.0.1:5500/dist/#/dormitory" style="text-decoration: none">
-                        <div class="d-flex">
-                            <div class="icon">
-                                <i class="fas fa-door-open"></i>
-                            </div>
-                            <div class="flex-grow-1">
-                                기숙사 입주 현황 리스트
                             </div>
                         </div>
                     </a>
@@ -86,58 +52,7 @@
                         </div>
                     </a>
                 </div>
-            </li>
-             <li>
-                <div class="whole"
-                    :class="{
-                        active: $route.name == 'dentist'
-                    }">
-                    <a href="http://127.0.0.1:5500/dist/#/dentist" style="text-decoration: none">
-                        <div class="d-flex">
-                            <div class="icon">
-                                <i class="fas fa-tooth"></i>
-                            </div>
-                            <div class="flex-grow-1">
-                                치과 치료 현황
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </li>
-            <li>
-                <div class="whole"
-                    :class="{
-                        active: $route.name == 'volunteer'
-                    }"> 
-                    <a href="http://127.0.0.1:5500/dist/#/volunteer" style="text-decoration: none">
-                        <div class="d-flex">
-                            <div class="icon">
-                                <i class="fas fa-people-carry"></i>
-                            </div>
-                            <div class="flex-grow-1">
-                                자원봉사 현황
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </li>
-            <li>
-                <div class="whole"
-                    :class="{
-                        active: $route.name == 'shelter'
-                    }">
-                    <a href="http://127.0.0.1:5500/dist/#/shelter" style="text-decoration: none">
-                        <div class="d-flex">
-                            <div class="icon">
-                                <i class="fas fa-book-reader"></i>
-                            </div>
-                            <div class="flex-grow-1">
-                                쉼터 교육 이수 현황
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </li>            
+            </li>           
         </ul> 
     </nav>
 </template>
@@ -173,12 +88,16 @@ nav[role=sidenav]{
         width: 240px;
         word-break: keep-all;
         //줄이 넘어갈때 단어를 자르는 것
-        padding: 1rem 0;
         list-style: none;
         cursor: pointer;
         .whole{
+            padding: 1rem 0;
             &.active{
                 font-weight: bold;
+                background-color: rgb(39, 33, 116);
+                a{
+                color: white;
+                }
             }
             .icon{
                 width: 40px;

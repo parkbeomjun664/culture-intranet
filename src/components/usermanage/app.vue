@@ -2,10 +2,7 @@
     <div class="container-fluid" id="all">
         <div class="up d-flex">
             <h3 id="h2">사용자 관리</h3>
-            <input type="text" class="form-control ml-auto mr-1 col-3" id="gam"
-                placeholder="사용자 ID로 검색하세요."
-                v-model="searchStr">
-            <button class="btn btn-primary" id="jo">
+            <button class="btn btn-primary ml-auto" id="jo">
                 조회
             </button>
             <div class="pro">
@@ -22,21 +19,28 @@
         </div>
         <div class="wholee" id="cols">
             <div class="row" id="rows">
-                <div class="col col-3" id="use">
+                <div class="col-4" id="use">
                     <div class="ti">사용자</div>
-                    <table class="table table-hover">
-                        <tbody>
-                            <tr class="else">
-                                <td class="three">사용자 ID</td>
-                                <td class="four">사용자명</td>
-                            </tr>
-                            <tr v-for="report in filteredReports" :key="report.reportId"
-                                @click="selectedUser = report">
-                                <td class="one">{{report.USER_ID}}</td>
-                                <td class="two">{{report.USER_DESC}}</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                        <input type="text" id="gam" class="form-control"
+                            placeholder="사용자 ID로 검색하세요."
+                            v-model="searchStr">                    
+                    <div class="oq">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr class="te">
+                                    <th class="three">사용자 ID</th>
+                                    <th class="four">사용자명</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="report in filteredReports" :key="report.reportId"
+                                    @click="selectedUser = report">
+                                    <td class="one">{{report.USER_ID}}</td>
+                                    <td class="two">{{report.USER_DESC}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                     <div id="howmany">
                         {{reports.length}}명의 사용자가 있습니다.
                     </div>
@@ -45,24 +49,6 @@
                     <div class="explain">
                         <div class="tle">
                             사용자 정보
-                        </div>
-                        <div class="row my-2">
-                            <div class="col col-3 pr-0">
-                                사용자 ID
-                            </div>
-                            <div class="col">
-                                <input type="text" readonly="readonly"
-                                class="form-control form-control-sm rounded-0" :value="selectedUser.USER_ID">
-                            </div>
-                        </div>
-                        <div class="row my-2">
-                            <div class="col col-3 pr-0">
-                                사용자명 
-                            </div>
-                            <div class="col">
-                                <input type="text" readonly="readonly"
-                                class="form-control form-control-sm rounded-0" :value="selectedUser.USER_DESC">
-                            </div>
                         </div>
                         <div class="row my-2" v-for="todo in todos" :key="todo.id">
                             <div class="col col-3 pr-0">
@@ -91,22 +77,24 @@ export default {
         return {
             searchStr: "",
             todos:[ 
-                {id:1, main: "생일" , type: "date", selected: "BIRTHDAY"},
-                {id:2, main: "나라" , type: "text", selected: "CHG_PASS_FLAG"},
-                {id:3, main: "생성시간" , type: "text", selected: "CREATE_TIME"},
-                {id:4, main: "생성자 ID" , type: "text", selected: "CREATE_USER_ID"},
-                {id:5, main: "이메일 " , type: "text", selected: "EMAIL_ID"},
-                {id:6, main: "입사일" , type: "date", selected: "ENTER_DATE"},
-                {id:7, main: "공장" , type: "text", selected: "FACTORY"},
-                {id:8, main: "집전화" , type: "text", selected: "PHONE_HOME"},
-                {id:9, main: "핸드폰" , type: "text", selected: "PHONE_MOBILE"},
-                {id:10, main: "사무실연락처" , type: "text", selected: "PHONE_OFFICE"},
-                {id:11, main: "기타연락처" , type: "text", selected: "PHONE_OTHER"},
-                {id:12, main: "퇴직날짜" , type: "date", selected: "RETIRE_DATE"},
-                {id:13, main: "두 번째 그룹 ID" , type: "text", selected: "SEC_GRP_ID"},
-                {id:14, main: "성별 플래그" , type: "text", selected: "SEX_FLAG"},
-                {id:15, main: "업데이트 시간" , type: "date", selected: "UPDATE_TIME"},
-                {id:16, main: "업데이트 ID" , type: "text", selected: "UPDATE_USER_ID"},
+                {id:1, main: "조직부서" , type: "text", selected: "FACTORY"},
+                {id:2, main: "사용자 ID" , type: "text", selected: "USER_ID"},
+                {id:3, main: "사용자명" , type: "text", selected: "USER_DESC"},
+                {id:4, main: "암호변경권한 " , type: "text", selected: "CHG_PASS_FLAG"},
+                {id:5, main: "국적" , type: "text", selected: "USER_GRP_1"},
+                {id:6, main: "비자" , type: "text", selected: "USER_GRP_2"},
+                {id:7, main: "여권번호" , type: "text", selected: "USER_CMF_1"},
+                {id:8, main: "임시정의 필드2" , type: "text", selected: "USER_CMF_2"},
+                {id:9, main: "사용자 권한그룹" , type: "text", selected: "SEC_GRP_ID"},
+                {id:10, main: "주소" , type: "text", selected: "PHONE_OFFICE"},
+                {id:11, main: "핸드폰" , type: "text", selected: "PHONE_MOBILE"},
+                {id:12, main: "집전화" , type: "text", selected: "PHONE_HOME"},
+                {id:13, main: "기타연락처" , type: "text", selected: "PHONE_OTHER"},
+                {id:14, main: "입사일" , type: "date", selected: "SEX_FLAG"},
+                {id:15, main: "퇴사일" , type: "date", selected: "ENTER_DATE"},
+                {id:16, main: "이메일" , type: "text", selected: "EMAIL_ID"},
+                {id:17, main: "생일" , type: "text", selected: "BIRTHDAY"},
+                {id:18, main: "성별" , type: "text", selected: "SEX_FLAG"},
             ],
             selectedUser:{},
         }
@@ -174,11 +162,7 @@ export default {
     height: 820px;
     background-color: white;
 }
-td{
-    text-align: center;
-    border-top: solid 0px;
-    border-bottom: solid 1px rgb(209, 209, 209);
-}
+
 #howmany{
     text-align: center;
     padding: 15px 0px 0px 0px;
@@ -186,12 +170,9 @@ td{
     font-size: 12px;
 }
 #rows{
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 20px;
-    max-width: 1500px;
+    margin-top: 15px;
     padding-left: 20px;
-    padding-right: 5px;
+    padding-right: 20px;
 }
 #replay{
     float: right;
@@ -211,9 +192,12 @@ td{
     height: 40px;
 }
 #gam{
-    width: 50%;
     height: 41px;
     background-color: white;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    border: 1px solid black;
+    border-radius: 0px;
 }
 .up{
     margin: 20px 20px 10px 20px;
@@ -242,14 +226,20 @@ td{
 .pro{
     padding: 0px 10px 0px 15px;
     background-color: #f7f9fa;
-    border: solid 1px rgb(39, 33, 116);
+    border: solid 1px #c9c9c9;
     margin: 0px 0px 0px 10px;
 }
 .one{
     padding: 8px 0px 3px 13px;
+    text-align: center;
+    border-top: solid 0px;
+    border-bottom: solid 1px rgb(209, 209, 209);
 }
 .two{
     padding: 8px 0px 3px 0px;
+    text-align: center;
+    border-top: solid 0px;
+    border-bottom: solid 1px rgb(209, 209, 209);
 }
 #un{
     padding: 0px 7px 0px 0px;
@@ -266,7 +256,7 @@ td{
     background-color: rgb(39, 33, 116);
 }
 .form-control{
-    background-color: #ffffff;
+    background-color: #f9f9f9;
 }
 h3{
     font-weight: bold;
@@ -281,24 +271,27 @@ input:focus {
     text-align: center;
     font-weight: bold;
     font-size: 18px;
-    padding-bottom: 5px;
-    border-bottom: solid 1px black;
-    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: solid 2px black;
 }
 .tle{
     text-align: center;
     font-weight: bold;
     font-size: 18px;
     padding-bottom: 5px;
-    border-bottom: 1px solid black;
+    border-bottom: 2px solid black;
     margin-bottom: 10px;
+    padding-bottom: 10px;
 }
 .three{
-    padding: 3px;
-    // border-right: solid 1px black;
+    // padding: 5px;
+    border-bottom: solid 1px black;
+    border-top: solid 1px white;
 }
 .four{
-    padding: 3px;
+    // padding: 5px;
+    border-bottom: solid 1px black;
+    border-top: solid 1px white;
 }
 .else{
     height: 33px;
@@ -306,4 +299,16 @@ input:focus {
         background-color: white;
     }
 }
+.oq{
+    max-height: 72vh; overflow-y: auto;
+    border: 1px solid white;
+}
+.te{
+    text-align: center;
+}
+
+// @media screen and (min-width: 992px) {
+//     .container{
+//     }
+// }
 </style>
