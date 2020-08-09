@@ -1,7 +1,7 @@
 <template scoped>
     <div class="container-fluid">
         <div class="up d-flex">
-            <h3 id="h2">기숙사</h3>          
+            <h3 id="h2">기숙사 입주</h3>          
             <input type="text" class="form-control ml-auto mr-2" id="qwe"
                 placeholder="사용자 ID로 검색하세요"
                 v-model="searchStr">      

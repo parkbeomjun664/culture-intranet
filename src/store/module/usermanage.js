@@ -11,6 +11,7 @@ const actions = {
         .then((response)=>{
             if(response.status === 200){
                 commit("list", response.data.data);
+                console.log(response.data.data)
             }
         })
     },

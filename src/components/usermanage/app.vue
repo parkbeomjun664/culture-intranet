@@ -1,5 +1,5 @@
 <template scoped>
-    <div class="container-fluid">
+    <div class="container-fluid" id="all">
         <div class="up d-flex">
             <h3 id="h2">사용자 관리</h3>
             <input type="text" class="form-control ml-auto mr-1 col-3" id="gam"
@@ -14,7 +14,7 @@
                         <i class="fas fa-user"></i>
                     </div>
                     <div class="info">
-                        <span id="un">{{userInfo.userDesc}} 님</span>
+                        <span id="un">{{userInfo.userDesc}}님</span>
                         <button id="log" @click="logout()">로그아웃</button>
                     </div>
                 </div>
@@ -23,8 +23,13 @@
         <div class="wholee" id="cols">
             <div class="row" id="rows">
                 <div class="col col-3" id="use">
+                    <div class="ti">사용자</div>
                     <table class="table table-hover">
                         <tbody>
+                            <tr class="else">
+                                <td class="three">사용자 ID</td>
+                                <td class="four">사용자명</td>
+                            </tr>
                             <tr v-for="report in filteredReports" :key="report.reportId"
                                 @click="selectedUser = report">
                                 <td class="one">{{report.USER_ID}}</td>
@@ -37,7 +42,10 @@
                     </div>
                 </div>
                 <div class="col">
-                    <div class="user">
+                    <div class="explain">
+                        <div class="tle">
+                            사용자 정보
+                        </div>
                         <div class="row my-2">
                             <div class="col col-3 pr-0">
                                 사용자 ID
@@ -56,8 +64,6 @@
                                 class="form-control form-control-sm rounded-0" :value="selectedUser.USER_DESC">
                             </div>
                         </div>
-                    </div>
-                    <div class="explain">
                         <div class="row my-2" v-for="todo in todos" :key="todo.id">
                             <div class="col col-3 pr-0">
                                 {{todo.main}}
@@ -156,18 +162,22 @@ export default {
 .input-group-text{
     height: 31px;
 }
-.explain,.user{
-    border: solid 1px gray;
-    padding: 10px 25px 3px 25px;
+.explain{
+    // border: solid 1px gray;
+    padding-top: 20px;
     margin-bottom: 5px;
+    height: 820px;
 }
 #use{
-    border: solid 1px gray;
-    height: 796px;
+    // border: solid 1px gray;
+    padding-top: 20px;
+    height: 820px;
+    background-color: white;
 }
 td{
     text-align: center;
-    border-bottom: solid 1px rgb(160, 159, 159);
+    border-top: solid 0px;
+    border-bottom: solid 1px rgb(209, 209, 209);
 }
 #howmany{
     text-align: center;
@@ -176,19 +186,19 @@ td{
     font-size: 12px;
 }
 #rows{
-    margin: 10px 0px 10px 0px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+    max-width: 1500px;
+    padding-left: 20px;
+    padding-right: 5px;
 }
 #replay{
     float: right;
-}
-.user{
-    height: 110px;
-}
-.explain{
-    height: 681px;
-}
+}    
 .col{
-    height: 30px;
+    height: 33px;
+    padding-left: 20px;
 }
 #btns{
     margin: 10px 13px 0px 10px;
@@ -199,10 +209,6 @@ td{
 }
 #smalls{
     height: 40px;
-    margin: 0px 0px 0px 0px;
-}
-.up{
-    margin: 0.5rem;
 }
 #gam{
     width: 50%;
@@ -210,8 +216,9 @@ td{
     background-color: white;
 }
 .up{
-    margin: 0.8rem;
-    margin-bottom: 1.2rem;
+    margin: 20px 20px 10px 20px;
+    padding-bottom: 10px;
+
 }
 #log{
     border-radius: 14px;
@@ -235,7 +242,7 @@ td{
 .pro{
     padding: 0px 10px 0px 15px;
     background-color: #f7f9fa;
-    border: solid 1px #dae1e6;
+    border: solid 1px rgb(39, 33, 116);
     margin: 0px 0px 0px 10px;
 }
 .one{
@@ -256,11 +263,47 @@ td{
 }
 #jo{
     margin: 0px 5px 0px 0px;
+    background-color: rgb(39, 33, 116);
 }
 .form-control{
-    background-color: #fafafa;
+    background-color: #ffffff;
 }
 h3{
     font-weight: bold;
+}
+#h2{
+    margin: 0px;
+}
+input:focus {
+    outline:2px solid rgb(39, 33, 116);
+}
+.ti{
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    padding-bottom: 5px;
+    border-bottom: solid 1px black;
+    margin-bottom: 10px;
+}
+.tle{
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid black;
+    margin-bottom: 10px;
+}
+.three{
+    padding: 3px;
+    // border-right: solid 1px black;
+}
+.four{
+    padding: 3px;
+}
+.else{
+    height: 33px;
+    &:hover{
+        background-color: white;
+    }
 }
 </style>

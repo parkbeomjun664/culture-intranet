@@ -1,7 +1,7 @@
 <template scoped>
     <div class="container-fluid">
         <div class="up d-flex">
-            <h3 id="h2">사용자 현황 리스트</h3>          
+            <h3 id="h2">사용자 현황</h3>          
             <input type="text" class="form-control ml-auto mr-2" id="qw"
                 placeholder="사용자 ID로 검색하세요"
                 v-model="searchStr">      
@@ -9,7 +9,7 @@
                 조회
             </button>
         </div>
-        <div>
+        <div class="tb">
             <table id="report" class="table table-striped">
                 <thead>
                     <tr class="table-Secondary">
@@ -180,8 +180,8 @@ th{
     text-align: center;
 }
 .up{
-    margin: 0.8rem;
-    margin-bottom: 1.2rem;
+    margin: 20px 20px 10px 20px;
+    padding-bottom: 10px;
 }
 .form-control{
     width: 50%;
@@ -191,5 +191,14 @@ h3{
 }
 #qw{
     height: 41px;
+}
+.tb{
+    margin-top: 10px;
+    margin-right: 5px auto;
+    margin-left: 5px auto;
+    padding-left: 10px;
+}
+#h2{
+    margin: 0px;
 }
 </style>

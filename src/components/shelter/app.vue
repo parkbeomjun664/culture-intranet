@@ -1,7 +1,7 @@
 <template scoped>
     <div class="container-fluid">
         <div class="up d-flex">
-            <h3 id="h2">쉼터</h3>          
+            <h3 id="h2">쉼터 교육 이수</h3>          
             <input type="text" class="form-control ml-auto mr-2" id="as"
                 placeholder="사용자 코드로 검색하세요"
                 v-model="searchStr"
@@ -167,7 +167,7 @@ export default {
                 reportId: 4,
                 code: "10004",
                 name: "나나나",
-                school: "해양중",
+                school: "",
                 grade: "3",
                 volunteer: "2020-06-01",
                 start: "10:00",
@@ -190,7 +190,7 @@ export default {
             },{
                 reportId: 6,
                 code: "10006",
-                name: "나나나",
+                name: "다다다",
                 school: "해양중",
                 grade: "3",
                 volunteer: "2020-06-01",
@@ -202,7 +202,7 @@ export default {
             },{
                 reportId: 7,
                 code: "10007",
-                name: "나나나",
+                name: "가가가",
                 school: "해양중",
                 grade: "3",
                 volunteer: "2020-06-01",

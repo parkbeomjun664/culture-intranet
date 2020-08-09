@@ -156,7 +156,7 @@ nav[role=sidenav]{
     left: 0; top: 0; bottom: 0;
     transition: width 0.3s ease;
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
-    background-color: ghostwhite;
+    background-color: white;
     overflow-x: hidden;
     //내용이 넘칠때 내용이 잘림. 스크롤바가 나타나지 않음
     z-index: 100;
@@ -176,11 +176,9 @@ nav[role=sidenav]{
         padding: 1rem 0;
         list-style: none;
         cursor: pointer;
-
         .whole{
             &.active{
                 font-weight: bold;
-
             }
             .icon{
                 width: 40px;
@@ -195,7 +193,10 @@ nav[role=sidenav]{
         }
     }
     li:hover{
-        background-color: rgba(170, 169, 169, 0.1);
+        background-color: rgb(39, 33, 116);
+        a{
+            color: white;
+        }
     }
 }
 a{

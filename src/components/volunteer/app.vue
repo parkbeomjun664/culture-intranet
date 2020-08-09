@@ -1,7 +1,7 @@
 <template scoped>
     <div class="container-fluid">
         <div class="up d-flex">
-            <h3 id="h2">자원봉사 현황</h3>          
+            <h3 id="h2">자원봉사</h3>          
             <input type="text" class="form-control ml-auto mr-2" id="p"
                 placeholder="사용자 코드로 검색하세요"
                 v-model="searchStr"

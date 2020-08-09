@@ -1,71 +1,76 @@
 <template>
     <div class="container">
-        <!-- <div id="chart">
-            <apexchart type="line" height="350" :options="chartOptions" :series="series"></apexchart>
-        </div> -->
+        <div id="chart">
+            <!-- <apexchart type="bar" height="350" :options="chartOptions" :series="series"></apexchart> -->
+        </div>
     </div>
 </template>
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script><script>
-import Vue from 'vue'
-import ApexCharts from 'apexcharts'
-
-  // new Vue({
-  //       el: '#app',
-  //       components: {
-  //         apexchart: VueApexCharts,
-  //       },
-  //       data: {
-          
-  //         series: [{
-  //           name: 'Website Blog',
-  //           type: 'column',
-  //           data: [440, 505, 414, 671, 227, 413, 201, 352, 752, 320, 257, 160]
-  //         }, {
-  //           name: 'Social Media',
-  //           type: 'line',
-  //           data: [23, 42, 35, 27, 43, 22, 17, 31, 22, 22, 12, 16]
-  //         }],
-  //         chartOptions: {
-  //           chart: {
-  //             height: 350,
-  //             type: 'line',
-  //           },
-  //           stroke: {
-  //             width: [0, 4]
-  //           },
-  //           title: {
-  //             text: 'Traffic Sources'
-  //           },
-  //           dataLabels: {
-  //             enabled: true,
-  //             enabledOnSeries: [1]
-  //           },
-  //           labels: ['01 Jan 2001', '02 Jan 2001', '03 Jan 2001', '04 Jan 2001', '05 Jan 2001', '06 Jan 2001', '07 Jan 2001', '08 Jan 2001', '09 Jan 2001', '10 Jan 2001', '11 Jan 2001', '12 Jan 2001'],
-  //           xaxis: {
-  //             type: 'datetime'
-  //           },
-  //           yaxis: [{
-  //             title: {
-  //               text: 'Website Blog',
-  //             },
-            
-  //           }, {
-  //             opposite: true,
-  //             title: {
-  //               text: 'Social Media'
-  //             }
-  //           }]
-  //         },
-          
-          
-  //       },
-        
-  //     })
-    
+// import ApexCharts from 'apexcharts'
 export default {
     name: "freechart",
-    
 }
+// new Vue({
+// el: '#app',
+// components: {
+//     apexchart: VueApexCharts,
+// },
+// data: {
+    
+//     series: [{
+//     name: 'Net Profit',
+//     data: [44, 55, 57, 56, 61, 58, 63, 60, 66]
+//     }, {
+//     name: 'Revenue',
+//     data: [76, 85, 101, 98, 87, 105, 91, 114, 94]
+//     }, {
+//     name: 'Free Cash Flow',
+//     data: [35, 41, 36, 26, 45, 48, 52, 53, 41]
+//     }],
+//     chartOptions: {
+//     chart: {
+//         type: 'bar',
+//         height: 350
+//     },
+//     plotOptions: {
+//         bar: {
+//         horizontal: false,
+//         columnWidth: '55%',
+//         endingShape: 'rounded'
+//         },
+//     },
+//     dataLabels: {
+//         enabled: false
+//     },
+//     stroke: {
+//         show: true,
+//         width: 2,
+//         colors: ['transparent']
+//     },
+//     xaxis: {
+//         categories: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+//     },
+//     yaxis: {
+//         title: {
+//         text: '$ (thousands)'
+//         }
+//     },
+//     fill: {
+//         opacity: 1
+//     },
+//     tooltip: {
+//         y: {
+//         formatter: function (val) {
+//             return "$ " + val + " thousands"
+//         }
+//         }
+//     }
+//     },
+    
+    
+// },
+
+// })
 </script>
 <style lang="scss">
 

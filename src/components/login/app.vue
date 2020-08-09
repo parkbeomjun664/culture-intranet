@@ -3,19 +3,26 @@
 
 <div class="container">
     <div class="login">
-        <img src="public/logogo.png" alt=""><br>
-        <h1>로그인</h1>
+        <div class="ig">
+            <img src="public/logogo.png" alt=""><br>
+        </div>
+        <h1>Login</h1>
         <div class="id">
-            <input type="text" placeholder="아이디" class="inputs" id="meid"
-                v-model.trim="id"
-                @keyup.enter="login">
+            <div>
+                <input type="text" 
+                    placeholder=" 아이디" class="inputs"
+                    v-model.trim="id"
+                    @keyup.enter="login">
+            </div>
         </div>
         <div class="password">
-            <input type="password" placeholder="비밀번호" class="inputs" id="mepass"
+            <i class="far fa-lock-alt"></i>
+            <input type="password" placeholder=" 비밀번호" class="inputs"
                 v-model.trim="password"
-                @keyup.enter="login">
-        </div>
-        <button class="btn btn-primary btn-lg rounded-0"
+                @keyup.enter="login"
+                >        
+                </div>
+        <button class="btn btn-primary btn-lg" id="bt"
             @click="login">로그인</button>
     </div>
 </div>
@@ -111,6 +118,7 @@ export default {
 }
 img{
     padding: 50px;   
+    margin-bottom: 40px;
     width: 600px;
 }
 button{
@@ -118,21 +126,37 @@ button{
     height: 60px;
     font-size: 20px;
     box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.2);
+    border: solid 1px rgb(39, 33, 116);
+    background-color: rgb(39, 33, 116);
+    &:hover{background-color: rgb(39, 33, 116);}
 }
 ::placeholder{
     font-size: 20px;
 }
-.id,.password{
-    width: 100%;
+.id{
     padding: 10px;
-    text-align: center;
+}
+.password{
+    padding: 10px 10px 40px 10px;
 }
 .inputs{
     font-size: 20px;
     width: 600px;
     height: 50px;
+    border-top-width: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 1;
+}
+input:focus{
+    outline:none;
+    border-bottom-color: black;
+    border-bottom-width: 1.5;
 }
 h1{
-    padding: 30px;
+    padding-bottom: 80px;
+}
+.ig{
+    padding-bottom: 40px;
 }
 </style>
