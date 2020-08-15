@@ -1,278 +1,93 @@
-<template scoped>
+<template>
     <div class="container-fluid">
         <div class="up d-flex">
-            <h3 id="h2">기숙사마스터</h3>          
-            <input type="text" class="form-control ml-auto mr-2" id="qwer"
-                placeholder="사용자 ID로 검색하세요"
-                v-model="searchStr">      
-            <button class="btn btn-primary">
+            <h3 id="h2">기숙사마스터</h3>             
+            <button class="btn btn-primary ml-auto" id="b">
                 조회
             </button>
         </div>
-        <div>
-            <table id="report" class="table table-striped">
-                <thead>
-                    <tr class="table-Secondary">
-                        <th scope="col"></th>
-                        <th scope="col" @click="sort('CREATE_TIME')">
-                            생성시간
-                            <i v-if="sortKey == 'CREATE_TIME'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th> 
-                        <th scope="col" @click="sort('CREATE_USER_ID')">
-                            생성자 ID
-                            <i v-if="sortKey == 'CREATE_USER_ID'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th> 
-                        <th scope="col" @click="sort('CUR_LOT_CNT')">
-                            CUR_LOT_CNT
-                            <i v-if="sortKey == 'CUR_LOT_CNT'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th> 
-                        <th scope="col" @click="sort('공장')">
-                            공장
-                            <i v-if="sortKey == '공장'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>                         
-                        <th scope="col" @click="sort('LOC_CMF_1')">
-                            LOC_CMF_1
-                            <i v-if="sortKey == 'LOC_CMF_1'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th> 
-                         <th scope="col" @click="sort('LOC_CMF_2')">
-                            LOC_CMF_2
-                            <i v-if="sortKey == 'LOC_CMF_2'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th> 
-                        <th scope="col" @click="sort('LOC_CMF_3')">
-                            LOC_CMF_3
-                            <i v-if="sortKey == 'LOC_CMF_3'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th> 
-                        <th scope="col" @click="sort('LOC_CMF_4')">
-                           LOC_CMF_4
-                            <i v-if="sortKey == 'LOC_CMF_4'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th> 
-                        <th scope="col" @click="sort('LOC_CMF_5')">
-                            LOC_CMF_5
-                            <i v-if="sortKey == 'LOC_CMF_5'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th> 
-                        <th scope="col" @click="sort('LOC_CMF_6')">
-                            LOC_CMF_6
-                            <i v-if="sortKey == 'LOC_CMF_6'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>      
-                        <th scope="col" @click="sort('LOC_CMF_6')">
-                            LOC_CMF_7
-                            <i v-if="sortKey == 'LOC_CMF_6'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>      
-                        <th scope="col" @click="sort('LOC_CMF_6')">
-                            LOC_CMF_8
-                            <i v-if="sortKey == 'LOC_CMF_6'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>      
-                        <th scope="col" @click="sort('LOC_CMF_6')">
-                            LOC_CMF_9
-                            <i v-if="sortKey == 'LOC_CMF_6'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>      
-                        <th scope="col" @click="sort('LOC_CMF_6')">
-                            LOC_CMF_10
-                            <i v-if="sortKey == 'LOC_CMF_6'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>      
-                        <th scope="col" @click="sort('LOC_DESC')">
-                            LOC_DESC
-                            <i v-if="sortKey == 'LOC_DESC'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>              
-                        <th scope="col" @click="sort('LOC_GRP')">
-                            LOC_GRP
-                            <i v-if="sortKey == 'LOC_GRP'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>       
-                        <th scope="col" @click="sort('LOC_ID')">
-                            LOC_ID
-                            <i v-if="sortKey == 'LOC_ID'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>     
-                        <th scope="col" @click="sort('LOC_STS')">
-                            LOC_STS
-                            <i v-if="sortKey == 'LOC_STS'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>              
-                        <th scope="col" @click="sort('UPDATE_TIME')">
-                            업데이트 시간
-                            <i v-if="sortKey == 'UPDATE_TIME'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>   
-                        <th scope="col" @click="sort('UPDATE_USER_ID')">
-                            업데이트자 ID
-                            <i v-if="sortKey == 'UPDATE_USER_ID'" class="fas"
-                                :class="{
-                                    'fa-caret-down': sortDirection,
-                                    'fa-caret-up': !sortDirection,
-                            }"></i>
-                        </th>                                                                                                                                                                                                                                                                                                                        
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr v-for="(report, index) in filteredReports" :key="report.reportId">
-                        <th scope="row" class="web">{{index + 1}}</th>
-                        <td class="q">{{report.CREATE_TIME}}</td>
-                        <td class="q">{{report.CREATE_USER_ID}}</td>
-                        <td class="q">{{report.CUR_LOT_CNT}}</td>
-                        <td class="q">{{report.FACTORY}}</td>
-                        <td class="q">{{report.LOC_CMF_1}}</td>
-                        <td class="q">{{report.LOC_CMF_2}}</td>
-                        <td class="q">{{report.LOC_CMF_3}}</td>
-                        <td class="q">{{report.LOC_CMF_4}}</td>
-                        <td class="q">{{report.LOC_CMF_5}}</td>
-                        <td class="q">{{report.LOC_CMF_6}}</td>
-                        <td class="q">{{report.LOC_CMF_7}}</td>
-                        <td class="q">{{report.LOC_CMF_8}}</td>
-                        <td class="q">{{report.LOC_CMF_9}}</td>
-                        <td class="q">{{report.LOC_CMF_10}}</td>
-                        <td class="q">{{report.LOC_DESC}}</td>
-                        <td class="q">{{report.LOC_GRP}}</td>
-                        <td class="q">{{report.LOC_ID}}</td>
-                        <td class="q">{{report.LOC_STS}}</td>
-                        <td class="q">{{report.UPDATE_TIME}}</td>
-                        <td class="q">{{report.UPDATE_USER_ID}}</td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="dor">
+            <div class="first">
+                <div class="font">
+                    2층
+                </div>
+                <table class="table">
+                        <tr>
+                            <td>201 (12 / 12)</td>
+                            <td>202 (12 / 12)</td>
+                            <td>203 (12 / 12)</td>
+                            <td>204 (12 / 12)</td>
+                        </tr>
+                        <tr>
+                            <td>205</td>
+                            <td>206</td>
+                            <td>207</td>
+                            <td>208</td>
+                        </tr>                 
+                        <tr>
+                            <td>209</td>
+                            <td>210</td>
+                            <td>211</td>
+                            <td>212</td>
+                        </tr>                  
+                        <tr>
+                            <td>213</td>
+                            <td>214</td>
+                            <td>215</td>
+                            <td>216</td>
+                        </tr>                 
+                        <tr>
+                            <td>217</td>
+                            <td>218</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>                    
+                </table>
+            </div>
+            <div class="second">
+                <div class="font">
+                    3층
+                </div>
+                <table class="table">
+                        <tr>
+                            <td>301</td>
+                            <td>302</td>
+                            <td>303</td>
+                            <td>304</td>
+                        </tr>                  
+                        <tr>
+                            <td>305</td>
+                            <td>306</td>
+                            <td>307</td>
+                            <td>308</td>
+                        </tr>                 
+                        <tr>
+                            <td>309</td>
+                            <td>310</td>
+                            <td>311</td>
+                            <td>312</td>
+                        </tr> 
+                </table>
+            </div>
         </div>
     </div>
 </template>
 <script>
-import { mapState } from 'vuex'
-import axios from '../../js/axios';
-
 export default {
-    name: "dormitorymt",
     data(){
-        return{ 
-            searchStr: "",
-            sortKey: 'CREATE_USER_ID',
-            sortDirection: true,
-            selectedUser:{},
-        }
-    },
-    mounted(){
-        this.$store.dispatch("master/list", {})
-    },
-    computed:{
-        ...mapState("master", {
-            reports: "list"
-        }),
-        filteredReports(){
-            return this.reports.filter(   //{filter(-인자-)}호출문
-                el => el.CREATE_USER_ID.includes(this.searchStr)
-                //el => (return 생략) el.CREATE~
-                //includes this.searchStr이 포함되어있을땐 true
-                //아닐땐 false 판단
-            ).sort((a, b)=>{
-                if(this.sortDirection){
-                    if(a[this.sortKey] < b[this.sortKey])
-                        return -1;
-                    else if(a[this.sortKey] == b[this.sortKey])
-                        return 0;
-                    else
-                        return 1;
-                        //a, b : 데이터 배열중 임의로 두 개 정함
-                        //sort 정렬 함수 return -1일땐 a가 b보다 앞에 정렬
-                        //return이 0일때 a와 b가 똑같이 정렬
-                        //return이 1일때 b가 a보다 앞에 정렬
-                } else{
-                    if(a[this.sortKey] < b[this.sortKey])
-                        return 1;
-                    else if(a[this.sortKey] == b[this.sortKey])
-                        return 0;
-                    else
-                        return -1;
-                }
-            })
-        }
-    },
-    methods:{
-        sort(key){
-            if(this.sortKey == key){
-                this.sortDirection = !this.sortDirection;
-            } else{
-                this.sortKey = key;
-                this.sortDirection = true;
-            }
+        return{
+            example:[
+                {
+                    first: "qqq"
+                },                                                                                             
+            ]
         }
     }
 }
 </script>
 <style lang="scss" scoped>
-th{
-    text-align: center;
-}
-.q{
-    text-align: center;
+h3{
+    font-weight: bold;
 }
 .up{
     margin: 0.8rem;
@@ -283,8 +98,41 @@ th{
 }
 #qwer{
     height: 41px;
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 0px;
+    margin-right: 20px;
+    width: 300px;
 }
-h3{
-    font-weight: bold;
+#b{
+    margin: 0px 5px 0px 0px;
+    background-color: rgb(39, 33, 116);
+}
+.dor{
+    margin: 20px;
+    margin-top: 60px;
+}
+th{
+    border-top: 0px;
+}
+table{
+    text-align: center;
+    border: 4px double black;
+}
+td{
+    border-top: 0px;
+    border-bottom: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+}
+.first{
+    padding: 2px;
+}
+.second{
+    padding: 2px;
+    margin-top: 25px;
+}
+.font{
+    font-size: 20px;
+    padding-bottom: 10px;
 }
 </style>

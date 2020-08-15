@@ -280,7 +280,7 @@ input:focus {
     font-size: 18px;
     padding-bottom: 5px;
     border-bottom: 2px solid black;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
     padding-bottom: 10px;
 }
 .three{
@@ -300,7 +300,7 @@ input:focus {
     }
 }
 .oq{
-    max-height: 72vh; overflow-y: auto;
+    max-height: 70vh; overflow-y: auto;
     border: 1px solid white;
 }
 .te{
