@@ -10,6 +10,7 @@ const actions = {
         .then((response)=>{
             if(response.status === 200){
                 commit("list", response.data.data);
+                console.log(response.data.data);
             }
         })
     },
@@ -18,7 +19,6 @@ const actions = {
         .then((response)=>{
             if(response.status === 200){
                 commit("name", response.data.data);
-                console.log(response.data.data)
             }
         })
     },

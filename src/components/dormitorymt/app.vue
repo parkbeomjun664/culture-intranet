@@ -12,36 +12,11 @@
                     2층
                 </div>
                 <table class="table">
-                        <tr>
-                            <td>201 (12 / 12)</td>
-                            <td>202 (12 / 12)</td>
-                            <td>203 (12 / 12)</td>
-                            <td>204 (12 / 12)</td>
-                        </tr>
-                        <tr>
-                            <td>205</td>
-                            <td>206</td>
-                            <td>207</td>
-                            <td>208</td>
-                        </tr>                 
-                        <tr>
-                            <td>209</td>
-                            <td>210</td>
-                            <td>211</td>
-                            <td>212</td>
-                        </tr>                  
-                        <tr>
-                            <td>213</td>
-                            <td>214</td>
-                            <td>215</td>
-                            <td>216</td>
-                        </tr>                 
-                        <tr>
-                            <td>217</td>
-                            <td>218</td>
-                            <td>-</td>
-                            <td>-</td>
-                        </tr>                    
+                    <tr v-for="(line, index) in computedRooms" :key="index">
+                        <td v-for="room in line" :key="room.id" :class="{test: Calculation}">
+                            {{room.LOC_ID}} ( {{room.CUR_LOT_CNT}} / {{room.LOC_CMF_1}} )
+                        </td>
+                    </tr>
                 </table>
             </div>
             <div class="second">
@@ -49,40 +24,87 @@
                     3층
                 </div>
                 <table class="table">
-                        <tr>
-                            <td>301</td>
-                            <td>302</td>
-                            <td>303</td>
-                            <td>304</td>
-                        </tr>                  
-                        <tr>
-                            <td>305</td>
-                            <td>306</td>
-                            <td>307</td>
-                            <td>308</td>
-                        </tr>                 
-                        <tr>
-                            <td>309</td>
-                            <td>310</td>
-                            <td>311</td>
-                            <td>312</td>
-                        </tr> 
+                    <tr v-for="(line, index) in computedRoom" :key="index">
+                        <td v-for="room in line" :key="room.id">
+                            {{room.LOC_ID}}
+                        </td>
+                    </tr>
                 </table>
             </div>
         </div>
     </div>
 </template>
 <script>
+import axios from '../../js/axios';
+import { mapState } from 'vuex'
+
 export default {
+    name: "dormitorymt",
     data(){
         return{
-            example:[
-                {
-                    first: "qqq"
-                },                                                                                             
-            ]
         }
-    }
+    },
+    mounted(){
+        this.$store.dispatch("master/list", {})
+    },
+    computed:{
+
+        ...mapState("master", {
+            reports: "list"
+        }),
+
+
+        getSecondReports(){
+            let result = this.reports.filter(report => report.LOC_ID.substring(0, 1) === '2')
+            console.log(result)
+            return result
+        },
+        getThirdReports(){
+            let result = this.reports.filter(report => report.LOC_ID.substring(0, 1) === '3')
+            console.log(result)
+            return result
+        },
+
+
+        computedRooms(){
+            let re = [], sub = [];
+            for(let i=0;i <this.getSecondReports.length; i++){
+                if(i % 4 == 0) {
+                    sub = [];
+                    re.push(sub);
+                }
+                sub.push(this.getSecondReports[i]);
+            }
+            while(sub.length < 4){
+                sub.push({})
+            }
+            return re;
+        },
+        computedRoom(){
+            let a = [], b = [];
+            for(let i=0;i <this.getThirdReports.length; i++){
+                if(i % 4 == 0) {
+                    b = [];
+                    a.push(b);
+                }
+                b.push(this.getThirdReports[i]);
+            }
+            while(b.length < 4){
+                b.push({}) 
+            }
+            return a;
+        },
+
+
+        Calculation(){
+            if(this.getSecondReports.CUR_LOT_CNT < this.getSecondReports.LOC_CMF_1){
+                false
+            }else
+            if(this.getSecondReports.CUR_LOT_CNT = this.getSecondReports.LOC_CMF_1){
+                true
+            }
+        }
+    },
 }
 </script>
 <style lang="scss" scoped>
@@ -123,6 +145,7 @@ td{
     border-top: 0px;
     border-bottom: 1px solid #dee2e6;
     border-right: 1px solid #dee2e6;
+    font-weight: bold;
 }
 .first{
     padding: 2px;
@@ -134,5 +157,8 @@ td{
 .font{
     font-size: 20px;
     padding-bottom: 10px;
+}
+.test{
+    background-color: #ff5959;
 }
 </style>
