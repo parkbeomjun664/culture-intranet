@@ -5,15 +5,27 @@
             <button class="btn btn-primary ml-auto" id="b">
                 조회
             </button>
-        </div>
+        </div>       
         <div class="dor">
             <div class="first">
                 <div class="font">
                     2층
                 </div>
                 <table class="table">
+                    <colgroup>
+                        <col width="25%">
+                        <col width="25%">
+                        <col width="25%">
+                        <col width="25%">
+                    </colgroup>
                     <tr v-for="(line, index) in computedRooms" :key="index">
-                        <td v-for="room in line" :key="room.id" :class="{test: Calculation}">
+                        <td v-for="room in line" :key="room.id" @click="selectedUser = room"
+                            :class="{
+                                'red': room.CUR_LOT_CNT-room.LOC_CMF_1 == 0 ? true : false ,
+                                'green' : room.CUR_LOT_CNT-room.LOC_CMF_1 !== 0 ? true : false,
+                                'gray' : room.LOC_STS == 'N' ? true : false,
+                            }"
+                        >
                             {{room.LOC_ID}} ( {{room.CUR_LOT_CNT}} / {{room.LOC_CMF_1}} )
                         </td>
                     </tr>
@@ -24,14 +36,38 @@
                     3층
                 </div>
                 <table class="table">
+                    <colgroup>
+                        <col width="25%">
+                        <col width="25%">
+                        <col width="25%">
+                        <col width="25%">
+                    </colgroup>
                     <tr v-for="(line, index) in computedRoom" :key="index">
-                        <td v-for="room in line" :key="room.id">
-                            {{room.LOC_ID}}
+                        <td v-for="room in line" :key="room.id"  @click="selectedUser = room"
+                            :class="{
+                                'red': room.CUR_LOT_CNT-room.LOC_CMF_1 == 0 ? true : false,
+                                'green' : room.CUR_LOT_CNT-room.LOC_CMF_1 !== 0 ? true : false,
+                                'gray' : room.LOC_STS == 'N' ? true : false
+                            }"                        
+                        >
+                            {{room.LOC_ID}} ( {{room.CUR_LOT_CNT}} / {{room.LOC_CMF_1}} )
                         </td>
                     </tr>
                 </table>
             </div>
         </div>
+        <nav role="sidenav">
+            <div class="qw">
+                <div v-for="todo in todos" :key="todo.id">
+                    <div class="dataTitle">
+                        {{todo.main}} 
+                    </div>
+                    <div class="data">
+                        :{{selectedUser[todo.selected]}}
+                    </div>
+                </div>
+            </div>
+        </nav>
     </div>
 </template>
 <script>
@@ -42,6 +78,15 @@ export default {
     name: "dormitorymt",
     data(){
         return{
+            todos:[
+                {id:1, main: "생성시간" , type: "text", selected: "CREATE_TIME"},
+                {id:2, main: "생성자 아이디" , type: "text", selected: "CREATE_USER_ID"},
+                {id:3, main: "인원수" , type: "text", selected: "CUR_LOT_CNT"},
+                {id:4, main: "공장 " , type: "text", selected: "FACTORY"},
+                {id:5, main: "기숙사 " , type: "text", selected: "LOC_DESC"}
+            ],
+            selectedUser:{},
+            isClicked: null
         }
     },
     mounted(){
@@ -53,15 +98,12 @@ export default {
             reports: "list"
         }),
 
-
         getSecondReports(){
             let result = this.reports.filter(report => report.LOC_ID.substring(0, 1) === '2')
-            console.log(result)
             return result
         },
         getThirdReports(){
             let result = this.reports.filter(report => report.LOC_ID.substring(0, 1) === '3')
-            console.log(result)
             return result
         },
 
@@ -94,16 +136,6 @@ export default {
             }
             return a;
         },
-
-
-        Calculation(){
-            if(this.getSecondReports.CUR_LOT_CNT < this.getSecondReports.LOC_CMF_1){
-                false
-            }else
-            if(this.getSecondReports.CUR_LOT_CNT = this.getSecondReports.LOC_CMF_1){
-                true
-            }
-        }
     },
 }
 </script>
@@ -143,8 +175,8 @@ table{
 }
 td{
     border-top: 0px;
-    border-bottom: 1px solid #dee2e6;
-    border-right: 1px solid #dee2e6;
+    border-bottom: 1px solid #c3c6c9;
+    border-right: 1px solid #c3c6c9;
     font-weight: bold;
 }
 .first{
@@ -152,13 +184,40 @@ td{
 }
 .second{
     padding: 2px;
-    margin-top: 25px;
+    margin-top: 30px;
 }
 .font{
     font-size: 20px;
     padding-bottom: 10px;
 }
-.test{
-    background-color: #ff5959;
+.red{
+    background-color: #991309;
+    color: gainsboro;
+}
+.green{
+    background-color: white;
+}
+.gray{
+    background-color: #c0c0c0;
+}
+nav[role=sidenav]{
+    width: 420px;
+    position: fixed;
+    right: 0; top: 0; bottom: 0;
+    transition: transform 0.3s ease;
+    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
+    background-color: white;
+    overflow-x: hidden;
+    z-index: 100;
+    // transform: translate(400px);
+}
+.qw{
+    margin: 25px;
+}
+.dataTitle{
+    padding: 3px;
+}
+.data{
+    padding: 3px;
 }
 </style>
