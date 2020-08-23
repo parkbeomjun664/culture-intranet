@@ -51,7 +51,7 @@
                             사용자 정보
                         </div>
                         <div class="row my-2" v-for="todo in todos" :key="todo.id">
-                            <div class="col col-3 pr-0">
+                            <div class="col col-4 pr-0">
                                 {{todo.main}}
                             </div>
                             <div class="col">
@@ -306,7 +306,9 @@ input:focus {
 .te{
     text-align: center;
 }
-
+td{
+    cursor: pointer;
+}
 // @media screen and (min-width: 992px) {
 //     .container{
 //     }

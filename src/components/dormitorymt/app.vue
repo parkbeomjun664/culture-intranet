@@ -19,14 +19,19 @@
                         <col width="25%">
                     </colgroup>
                     <tr v-for="(line, index) in computedRooms" :key="index">
-                        <td v-for="room in line" :key="room.id" @click="selectedUser = room"
+                        <td v-for="room in line" :key="room.id" @click="showNav(room)"
                             :class="{
                                 'red': room.CUR_LOT_CNT-room.LOC_CMF_1 == 0 ? true : false ,
                                 'green' : room.CUR_LOT_CNT-room.LOC_CMF_1 !== 0 ? true : false,
                                 'gray' : room.LOC_STS == 'N' ? true : false,
-                            }"
-                        >
-                            {{room.LOC_ID}} ( {{room.CUR_LOT_CNT}} / {{room.LOC_CMF_1}} )
+                            }">
+                            {{room.LOC_ID}} 
+                            <span v-if="room.LOC_ID">(</span>
+                            {{room.CUR_LOT_CNT}} 
+                            <span v-if="room.LOC_ID">/</span> 
+                            {{room.LOC_CMF_1}} 
+                            <span v-if="room.LOC_ID">)</span>
+                            <span v-if="!room.LOC_ID">-</span>
                         </td>
                     </tr>
                 </table>
@@ -43,7 +48,7 @@
                         <col width="25%">
                     </colgroup>
                     <tr v-for="(line, index) in computedRoom" :key="index">
-                        <td v-for="room in line" :key="room.id"  @click="selectedUser = room"
+                        <td v-for="room in line" :key="room.id"  @click="showNav(room)"
                             :class="{
                                 'red': room.CUR_LOT_CNT-room.LOC_CMF_1 == 0 ? true : false,
                                 'green' : room.CUR_LOT_CNT-room.LOC_CMF_1 !== 0 ? true : false,
@@ -56,41 +61,43 @@
                 </table>
             </div>
         </div>
-        <nav role="sidenav">
-            <div class="qw">
-                <div v-for="todo in todos" :key="todo.id">
-                    <div class="dataTitle">
-                        {{todo.main}} 
-                    </div>
-                    <div class="data">
-                        :{{selectedUser[todo.selected]}}
-                    </div>
-                </div>
-            </div>
-        </nav>
+        <Sidenav ref="part" :isClicked="isClicked"/>
+        <div 
+        @click="off()"
+        :class="{
+            'dark': isClicked,
+        }"></div>
     </div>
 </template>
 <script>
 import axios from '../../js/axios';
 import { mapState } from 'vuex'
+import Sidenav from './Sidenav'
 
 export default {
     name: "dormitorymt",
+    components: {
+        Sidenav
+    },
     data(){
         return{
-            todos:[
-                {id:1, main: "생성시간" , type: "text", selected: "CREATE_TIME"},
-                {id:2, main: "생성자 아이디" , type: "text", selected: "CREATE_USER_ID"},
-                {id:3, main: "인원수" , type: "text", selected: "CUR_LOT_CNT"},
-                {id:4, main: "공장 " , type: "text", selected: "FACTORY"},
-                {id:5, main: "기숙사 " , type: "text", selected: "LOC_DESC"}
-            ],
-            selectedUser:{},
-            isClicked: null
+            isClicked: false
         }
     },
     mounted(){
         this.$store.dispatch("master/list", {})
+    },
+    methods: {
+        showNav(room){
+            this.isClicked = !this.isClicked
+            this.$refs.part.foo(room)
+            if(!room.LOC_ID){
+                this.isClicked = false
+            }
+        },
+        off(){
+            this.isClicked = !this.isClicked
+        }
     },
     computed:{
 
@@ -191,33 +198,28 @@ td{
     padding-bottom: 10px;
 }
 .red{
-    background-color: #991309;
+    background-color: #af1206;
     color: gainsboro;
 }
 .green{
     background-color: white;
 }
 .gray{
-    background-color: #c0c0c0;
+    background-color: #dbdbdbce;
 }
-nav[role=sidenav]{
-    width: 420px;
-    position: fixed;
-    right: 0; top: 0; bottom: 0;
-    transition: transform 0.3s ease;
+td{
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+td:active{
+    transform: translate(2px, 2px);
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
-    background-color: white;
-    overflow-x: hidden;
-    z-index: 100;
-    // transform: translate(400px);
 }
-.qw{
-    margin: 25px;
-}
-.dataTitle{
-    padding: 3px;
-}
-.data{
-    padding: 3px;
+.dark{
+    position: fixed;
+    top: 0; bottom: 0; right: 0; left: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 90;
 }
 </style>
