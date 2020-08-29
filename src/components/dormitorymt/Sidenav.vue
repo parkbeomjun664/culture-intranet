@@ -1,5 +1,5 @@
 <template>
-    <div class="form" :class="{
+    <div class="form scrollbar" :class="{
         'show': isClicked
     }">
         <div class="qw">
@@ -15,9 +15,45 @@
                 </div>
             </div>
         </div>
+        <div class="qw" @wheel="move()">
+            <div class="dataType">
+               숙소 현 입주자 현황
+            </div>
+            <div class="people">
+                <table class="table table-striped">
+                    <thead class="title">
+                        <th scope="col">사용자 명</th>
+                        <th scope="col">조직부서</th>
+                        <th scope="col">회원번호</th>
+                        <th scope="col">입소 납부비용</th>
+                        <th scope="col">입소일자</th>
+                        <th scope="col">퇴소일자</th>
+                        <th scope="col">생성작업자</th>
+                        <th scope="col">생성시간</th>
+                        <th scope="col">숙소 진행 내용</th>
+                    </thead>
+                    <tbody>
+                        <tr v-for="user in filteredUser" :key="user.LOT_ID">
+                            <th id="name">{{userNameMap[user.LOT_ID]}}</th>
+                            <th>{{user.FACTORY}}</th>
+                            <th>{{user.LOT_ID}}</th>
+                            <th>{{user.QTY_1}}원</th>
+                            <th>{{user.LOC_CMF_1}}</th>
+                            <th>{{user.LOC_CMF_2}}</th>
+                            <th>{{user.LOT_IN_USER_ID}}</th>
+                            <th>{{user.LOT_IN_TIME}}</th>
+                            <th>{{user.LAST_LOC_TRAN_CODE}}</th>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </template>
 <script>
+import { mapState } from 'vuex'
+import axios from '../../js/axios';
+
 export default {
     name: 'Sidenav',
     props: ["isClicked"],
@@ -37,17 +73,41 @@ export default {
             ],
         }
     },
+    computed:{
+        ...mapState("status", {
+            locStatusList: "list"
+        }),
+        ...mapState("usermanage", {
+            userList: "list"
+        }),
+        filteredUser(){
+            return this.locStatusList.filter(
+                el => el.LOC_ID.includes(this.selectedRoom.LOC_ID)
+            )
+        },
+        userNameMap(){
+            let result = {};
+            for(let user of this.userList){
+                result[user.USER_ID] = user.USER_DESC
+            }
+            return result;
+        }
+    },
+    mounted(){
+        this.$store.dispatch("status/list", {})
+    },
+
     methods: {
         foo(room){
             console.log('Room: ', room)
             this.selectedRoom = room
         }
-    }
+    },
 }
 </script>
 <style lang="scss" scoped>
 .form{
-    width: 40%;
+    width: 45%;
     position: fixed;
     right: 0; top: 0; bottom: 0;
     transition: transform 0.3s ease;
@@ -55,6 +115,7 @@ export default {
     background-color: white;
     z-index: 100;
     transform: translateX(100%);
+    overflow-y: auto;
 }
 .show{
     transform: translateX(0);
@@ -78,4 +139,18 @@ export default {
     border-bottom: solid 1px rgb(209, 209, 209);
     padding: 0.5em;
 }
+
+table th{
+    border-top: 0;
+    font-weight: normal;
+}
+
+#name{
+    font-weight: bold;
+}
+
+.people{
+    overflow-x: auto;
+}
+
 </style>

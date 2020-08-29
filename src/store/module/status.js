@@ -1,8 +1,9 @@
 import axios from '../../js/axios';
 
 const state = {
-    list: [
-    ]
+    list: [],
+    dates: [],
+    countries: []
 }
 const actions = {
     list({ commit }){
@@ -14,11 +15,37 @@ const actions = {
             }
         })
     },
+    // 날짜별 입소 현황 (날짜별 입소한 사람 수) line chart
+    countByDate({ commit }, { fromDate, toDate }){
+        return axios.get("/loc/status/count/date", {
+            query: { fromDate, toDate }
+        })
+        .then((response)=>{
+            if(response.status === 200){
+                commit("dates", response.data.data);
+            }
+        })
+    },
+    // 국적별 입소 현황 (각 국적별 입소자 수) pie-chart
+    countByCountry({ commit }){
+        return axios.get("/loc/status/count/country")
+        .then((response)=>{
+            if(response.status === 200){
+                commit("countries", response.data.data);
+            }
+        })
+    },
 }
 
 const mutations = {
     list(state, list){
         state.list = list;
+    },
+    dates(state, list){
+        state.dates = list;
+    },
+    countries(state, list){
+        state.countries = list;
     }
 }
 

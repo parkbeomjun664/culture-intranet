@@ -58,3 +58,41 @@ exports.getByLotId = async (req, res) => {
         throw err;
     }
 }
+
+/*
+    GET
+    /api/loc/status/count
+    {
+        fromDate
+        toDate
+    }
+*/
+exports.getCountByDate = async (req, res) => {
+    const { fromDate, toDate } = req.query;
+    try{
+        let data = await statusController.getCountByDate(fromDate, toDate);
+        res.send({
+            success:true,
+            data:data
+        })
+    } catch(err){
+        throw err;
+    }
+}
+
+/*
+    GET
+    /api/loc/status/count
+    {}
+*/
+exports.getCountByCountry = async (req, res) => {
+    try{
+        let data = await statusController.getCountByCountry();
+        res.send({
+            success:true,
+            data:data
+        })
+    } catch(err){
+        throw err;
+    }
+}

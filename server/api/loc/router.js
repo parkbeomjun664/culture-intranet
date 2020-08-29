@@ -13,4 +13,7 @@ router.get('/status/list', statusController.getAll);
 router.get('/status/lotId', statusController.getByLotId);
 router.get('/status/locId', statusController.getByLocId);
 
+router.get('/status/count/date', statusController.getCountByDate);
+router.get('/status/count/country', statusController.getCountByCountry);
+
 module.exports = router;
