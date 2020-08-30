@@ -47,7 +47,7 @@
                                 <i class="fas fa-chart-bar"></i>
                             </div>
                             <div class="flex-grow-1">
-                                무료버전 MS-CHART
+                                MS-CHART
                             </div>
                         </div>
                     </a>
@@ -93,7 +93,6 @@ nav[role=sidenav]{
         .whole{
             padding: 1rem 0;
             &.active{
-                font-weight: bold;
                 background-color: rgb(39, 33, 116);
                 a{
                 color: white;

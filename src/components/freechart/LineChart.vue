@@ -1,5 +1,7 @@
 <script>
 import {Line} from 'vue-chartjs'
+import { mapState } from 'vuex'
+import axios from '../../js/axios';
 
 export default {
     name: 'LineChart',
@@ -11,8 +13,9 @@ export default {
             datasets: [
                 {
                     label: 'Data One',
-                    backgroundColor: '#000000',
-                    data: [40, 20, 30, 10]
+                    backgroundColor: ["#f778cc", "#facd22"],
+                    data: [40, 20, 30, 10],
+                    fill: ""
                 }
             ]
         },
@@ -22,8 +25,9 @@ export default {
             }
         }
     },
+
     mounted(){
-        this.renderChart(this.chartdata, this.options)
-    }
+        this.renderChart(this.chartdata, this.options);
+    },
 }
 </script>

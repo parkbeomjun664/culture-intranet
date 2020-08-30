@@ -22,27 +22,23 @@
             <div class="people">
                 <table class="table table-striped">
                     <thead class="title">
-                        <th scope="col">사용자 명</th>
-                        <th scope="col">조직부서</th>
                         <th scope="col">회원번호</th>
+                        <th scope="col">사용자명</th>
                         <th scope="col">입소 납부비용</th>
                         <th scope="col">입소일자</th>
                         <th scope="col">퇴소일자</th>
                         <th scope="col">생성작업자</th>
                         <th scope="col">생성시간</th>
-                        <th scope="col">숙소 진행 내용</th>
                     </thead>
                     <tbody>
                         <tr v-for="user in filteredUser" :key="user.LOT_ID">
-                            <th id="name">{{userNameMap[user.LOT_ID]}}</th>
-                            <th>{{user.FACTORY}}</th>
                             <th>{{user.LOT_ID}}</th>
+                            <th>{{userNameMap[user.LOT_ID]}}</th>
                             <th>{{user.QTY_1}}원</th>
                             <th>{{user.LOC_CMF_1}}</th>
                             <th>{{user.LOC_CMF_2}}</th>
                             <th>{{user.LOT_IN_USER_ID}}</th>
                             <th>{{user.LOT_IN_TIME}}</th>
-                            <th>{{user.LAST_LOC_TRAN_CODE}}</th>
                         </tr>
                     </tbody>
                 </table>
@@ -107,7 +103,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 .form{
-    width: 45%;
+    width: 50%;
     position: fixed;
     right: 0; top: 0; bottom: 0;
     transition: transform 0.3s ease;
@@ -143,10 +139,7 @@ export default {
 table th{
     border-top: 0;
     font-weight: normal;
-}
-
-#name{
-    font-weight: bold;
+    text-align: center;
 }
 
 .people{

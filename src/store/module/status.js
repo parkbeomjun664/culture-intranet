@@ -23,6 +23,7 @@ const actions = {
         .then((response)=>{
             if(response.status === 200){
                 commit("dates", response.data.data);
+                console.log(response.data.data)
             }
         })
     },
@@ -32,6 +33,7 @@ const actions = {
         .then((response)=>{
             if(response.status === 200){
                 commit("countries", response.data.data);
+                console.log(response.data.data)
             }
         })
     },
