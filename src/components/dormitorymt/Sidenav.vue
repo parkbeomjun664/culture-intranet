@@ -15,11 +15,11 @@
                 </div>
             </div>
         </div>
-        <div class="qw" @wheel="move()">
+        <div class="qw">
             <div class="dataType">
                숙소 현 입주자 현황
             </div>
-            <div class="people">
+            <div class="people"  @wheel="move">
                 <table class="table table-striped">
                     <thead class="title">
                         <th scope="col">회원번호</th>
@@ -97,6 +97,14 @@ export default {
         foo(room){
             console.log('Room: ', room)
             this.selectedRoom = room
+        },
+        move(event){
+            console.log(event.currentTarget)
+            event.currentTarget.scrollBy({
+                top: 0,
+                left: event.deltaY,
+                behavior: 'smooth'
+            })
         }
     },
 }
@@ -118,6 +126,7 @@ export default {
 }
 .qw{
     margin: 25px;
+    margin-top: 35px;
 }
 .dataType{
     border-bottom: solid 2px black;

@@ -8,6 +8,14 @@ export default {
     props: ["datacollection1", "options1"],
     mounted(){
         this.renderChart(this.datacollection1, this.options1);
+    },
+    watch: {
+        datacollection1(to){
+            this.renderChart(this.datacollection1, this.options1);
+        },
+        options1(){
+            this.renderChart(this.datacollection1, this.options1);
+        }
     }
 }
-</script>a
+</script>

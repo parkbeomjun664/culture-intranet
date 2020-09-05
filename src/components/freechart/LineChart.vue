@@ -6,28 +6,17 @@ import axios from '../../js/axios';
 export default {
     name: 'LineChart',
     extends: Line,
-    data(){
-        return{
-            chartdata: {
-            labels: ['January', 'February', 'March', "April"],
-            datasets: [
-                {
-                    label: 'Data One',
-                    backgroundColor: ["#f778cc", "#facd22"],
-                    data: [40, 20, 30, 10],
-                    fill: ""
-                }
-            ]
-        },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false
-            }
-        }
-    },
-
+    props: ["datacollection2", "options2"],
     mounted(){
-        this.renderChart(this.chartdata, this.options);
+        this.renderChart(this.datacollection2, this.options2);
     },
+    watch: {
+        datacollection2(to){
+            this.renderChart(this.datacollection2, this.options2);
+        },
+        options2(){
+            this.renderChart(this.datacollection2, this.options2);
+        }
+    }
 }
 </script>

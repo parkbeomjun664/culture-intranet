@@ -5,7 +5,7 @@
         </div>
         <div class="chart">
             <div class="line">
-                <line-chart/>
+                <line-chart :datacollection2="datacollection2" :options2="options2"/>
             </div>
             <div class="circle">
                 <circle-chart :datacollection1="datacollection1" :options1="options1"/>
@@ -28,17 +28,28 @@ export default {
     data(){
         return{
             chartdata: {},
-            selectedRoom:{},
+            options2:{
+                    scales: {
+                    yAxes: [{
+                        ticks: {
+                            suggestedMin: 0,
+                            suggestedMax: 10
+                        }
+                    }]
+                },
+                responsive: true,
+                maintainAspectRatio: false
+            },
             options1: {
                 responsive: true,
                 maintainAspectRatio: false
             }
-        }
+        }    
     },
     computed:{
         ...mapState("status", {
-            dates: "dates",
-            country: "countries"
+            country: "countries",
+            date: "dates"
         }),
         getCountry(){
             let new_arr = []
@@ -46,27 +57,69 @@ export default {
                 new_arr.push(con.country)
             })
             return new_arr
+        },      
+        count(){
+            let n = []
+            this.country.forEach(con => {
+                n.push(con.count)
+            })
+            return n
         },
         datacollection1(){
             let result = {
                 labels: this.getCountry,
                 datasets: [
                     { 
-                        label: 'Data One',
-                        backgroundColor: ["red","#ff7785","blue", "purple", "white", "gray", "pink", "balck", "yellow", "green"],
-                        data: this.data
+                        label: '국적별 입소 현황',
+                        backgroundColor: ["red","#ff7785","blue", "purple", "black", "gray", "pink", "balck", "yellow", "green"],
+                        data: this.count
                     }
                 ]
             }
-            console.log(result)
+            console.log('result: ', result)
             return result
         },
-        data(){
-            return [30, 10, 20, 50, 23, 21, 56, 12, 10, 30]
-        }
+
+        getcount(){
+            let ar = []
+            this.date.forEach(co =>{
+                ar.push(co.count)
+            })
+            return ar
+        },
+        getdates(){
+            let arr = []
+            this.date.forEach(con =>{
+                arr.push(con.date)
+            })
+            return arr
+        },
+        datacollection2(){
+            let re = {
+                labels: this.getdates,
+                datasets: [
+                    { 
+                        label: '입소자 수',
+                        backgroundColor: [],
+                        data: this.getcount,
+                        fill:"",
+                        borderColor: ["rgb(39, 33, 116)"],
+                        max: 20
+                    }
+                ]
+            }
+            console.log('re: ', re)
+            return re
+        },
     },
+
     mounted(){
-        this.$store.dispatch("status/countByDate", {}),
+        let fromDate = new Date();
+        fromDate.setMonth(fromDate.getMonth() - 4)
+        this.$store.dispatch("status/countByDate", {
+            fromDate,
+            toDate: new Date()
+        }),
         this.$store.dispatch("status/countByCountry", {})
     },
     methods:{
@@ -80,16 +133,18 @@ h3{
 }
 .chart{
     display: flex;
-    margin-top: 30px;
+    margin-top: 70px;
 }
 .up{
     margin: 0.8rem;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.4rem;
 }
 .line{
     flex-grow: 1;
+    width: 50%;
 }
 .circle{
     flex-grow: 1;
+    width: 50%;
 }
 </style>

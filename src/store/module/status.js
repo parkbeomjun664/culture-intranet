@@ -18,7 +18,7 @@ const actions = {
     // 날짜별 입소 현황 (날짜별 입소한 사람 수) line chart
     countByDate({ commit }, { fromDate, toDate }){
         return axios.get("/loc/status/count/date", {
-            query: { fromDate, toDate }
+            params: { fromDate, toDate }
         })
         .then((response)=>{
             if(response.status === 200){

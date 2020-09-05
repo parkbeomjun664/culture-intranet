@@ -176,7 +176,7 @@ h3{
 }
 .dor{
     margin: 20px;
-    margin-top: 60px;
+    margin-top: 100px;
 }
 th{
     border-top: 0px;
