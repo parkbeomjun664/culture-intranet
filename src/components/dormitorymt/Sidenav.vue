@@ -144,7 +144,6 @@ export default {
     border-bottom: solid 1px rgb(209, 209, 209);
     padding: 0.5em;
 }
-
 table th{
     border-top: 0;
     font-weight: normal;
