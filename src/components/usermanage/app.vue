@@ -23,7 +23,7 @@
                     <div class="ti">사용자</div>
                         <input type="text" id="gam" class="form-control"
                             placeholder="사용자 ID로 검색하세요."
-                            v-model="searchStr">                    
+                            v-model="searchStr" @keyup.enter="code">                    
                     <div class="oq">
                         <table class="table table-hover">
                             <thead>
@@ -34,7 +34,7 @@
                             </thead>
                             <tbody>
                                 <tr v-for="report in filteredReports" :key="report.reportId"
-                                    @click="selectedUser = report">
+                                    @click="selectedUser = report" class="user">
                                     <td class="one">{{report.USER_ID}}</td>
                                     <td class="two">{{report.USER_DESC}}</td>
                                 </tr>
@@ -119,6 +119,15 @@ export default {
                 name: "login"
             })
             //vue router: 웹 페이지간의 이동 방법
+        },
+        code(e){
+            if(e.code == "Enter"){
+                let tr = document.querySelector("tr.user")
+                if(tr != null){
+                    tr.click()
+                }
+            }
+            console.log(e)
         },
     },
     computed:{

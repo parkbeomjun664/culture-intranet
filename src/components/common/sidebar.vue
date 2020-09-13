@@ -53,6 +53,40 @@
                     </a>
                 </div>
             </li>           
+             <!-- <li>
+                <div class="whole"
+                    :class="{
+                        active: $route.name == 'freechart'
+                    }">                
+                    <a style="text-decoration: none">
+                        <div class="d-flex">
+                            <div class="icon">
+                                <i class="fas fa-school"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                한국어 교육 수강 현황(예정)
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </li>     
+             <li>
+                <div class="whole"
+                    :class="{
+                        active: $route.name == 'freechart'
+                    }">                
+                    <a style="text-decoration: none">
+                        <div class="d-flex">
+                            <div class="icon">
+                                <i class="fas fa-people-carry"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                자원봉사 현황 관리(예정)
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </li>                        -->
         </ul> 
     </nav>
 </template>
