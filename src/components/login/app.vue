@@ -44,28 +44,7 @@ export default {
     },
     //함수: 하나의 로직을 재실행 할 수 있도록 하는 것
     //로직: 데이터를 생성·표시·저장·변경하는 부분
-    mounted(){
-        iziToast.info({
-            timeout: '3000',
-            position: 'topLeft',
-            title: 'Hello',
-            message: 'Welcome!',
-        });
-        this.$store.dispatch("user/check")
-        //actions 를 호출할 때
-        .then(()=>{
-            this.$router.push({
-                name: "usermanage"
-            })
-            console.log("LOGGED IN")
-        })
-        //action이 호출됬을때
-        .catch(()=>{
-            console.log("FAIL")
-        })
-        //오류 처리
-    },
-    //mounted() : 컴포넌트가 DOM에 추가 된 후 호출되는 라이프 사이클 훅
+
     methods:{
        login(){
             if(this.id === "" || this.password === ""){
@@ -98,7 +77,29 @@ export default {
                 console.log("FAIL")
             })
         },
-    }
+    },
+        mounted(){
+        iziToast.info({
+            timeout: '3000',
+            position: 'topLeft',
+            title: 'Hello',
+            message: 'Welcome!',
+        });
+        this.$store.dispatch("user/check")
+        //actions 를 일으키는 메소드
+        .then(()=>{
+            this.$router.push({
+                name: "usermanage"
+            })
+            console.log("LOGGED IN")
+        })
+        //action이 호출됬을때
+        .catch(()=>{
+            console.log("FAIL")
+        })
+        //오류 처리
+    },
+    //mounted() : 컴포넌트가 DOM에 추가 된 후 호출되는 라이프 사이클 훅
 }
 </script>
 <style lang="scss" scoped>

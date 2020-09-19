@@ -90,7 +90,7 @@ export default {
                 {id:11, main: "핸드폰" , type: "text", selected: "PHONE_MOBILE"},
                 {id:12, main: "집전화" , type: "text", selected: "PHONE_HOME"},
                 {id:13, main: "기타연락처" , type: "text", selected: "PHONE_OTHER"},
-                {id:14, main: "입사일" , type: "date", selected: "SEX_FLAG"},
+                {id:14, main: "등록일" , type: "date", selected: "SEX_FLAG"},
                 {id:15, main: "퇴사일" , type: "date", selected: "ENTER_DATE"},
                 {id:16, main: "이메일" , type: "text", selected: "EMAIL_ID"},
                 {id:17, main: "생일" , type: "text", selected: "BIRTHDAY"},

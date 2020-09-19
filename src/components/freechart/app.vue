@@ -48,18 +48,6 @@ export default {
         return{
             search: "",
             chartdata: {},
-            options2:{
-                    scales: {
-                    yAxes: [{
-                        ticks: {
-                            min: this.min,
-                            max: this.max 
-                        }
-                    }]
-                },
-                responsive: true,
-                maintainAspectRatio: false
-            },
             options1: {
                 responsive: true,
                 maintainAspectRatio: false
@@ -74,13 +62,32 @@ export default {
             country: "countries",
             date: "dates"
         }),
+        options2(){
+            let maxCount = 0;
+            for(let count of this.getcount){
+                if(maxCount < count) maxCount = count;
+            }
+
+            return {
+                    scales: {
+                    yAxes: [{
+                        ticks: {
+                            min: 0,
+                            max: maxCount + 3
+                        }
+                    }]
+                },
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        },
         getCountry(){
             let new_arr = []
             this.country.forEach(con => {
                 new_arr.push(con.country)
             })
             return new_arr
-        },      
+        },
         count(){
             let n = []
             this.country.forEach(con => {
@@ -126,14 +133,6 @@ export default {
             })
             console.log(ar)
             return ar
-        },
-        max(){
-            console.log(ar)
-            return (Math.max.apply(null, ar) + 3)
-        },
-        min(){
-            console.log(Math.min.apply(null ,ar))
-            return Math.min.apply(null ,ar)
         },
         getdates(){
             let arr = []
