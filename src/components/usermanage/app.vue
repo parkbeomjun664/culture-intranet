@@ -1,7 +1,7 @@
 <template scoped>
     <div class="container-fluid" id="all">
         <div class="up d-flex">
-            <h3 id="h2">사용자 관리</h3>
+            <h3 id="h2">사용자 현황</h3>
             <button class="btn btn-primary ml-auto" id="jo">
                 조회
             </button>
@@ -128,7 +128,7 @@ export default {
                 }
             }
             console.log(e)
-        },
+        }, 
     },
     computed:{
         filteredReports(){
@@ -293,12 +293,10 @@ input:focus {
     padding-bottom: 10px;
 }
 .three{
-    // padding: 5px;
     border-bottom: solid 1px black;
     border-top: solid 1px white;
 }
 .four{
-    // padding: 5px;
     border-bottom: solid 1px black;
     border-top: solid 1px white;
 }
@@ -318,8 +316,4 @@ input:focus {
 td{
     cursor: pointer;
 }
-// @media screen and (min-width: 992px) {
-//     .container{
-//     }
-// }
 </style>

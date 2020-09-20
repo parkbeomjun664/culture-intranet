@@ -13,7 +13,7 @@
                                 <i class="far fa-address-card"></i>
                             </div>
                             <div class="flex-grow-1">
-                                사용자 관리
+                                사용자 현황
                             </div>
                         </div>
                     </a>
@@ -128,6 +128,7 @@ nav[role=sidenav]{
             padding: 1rem 0;
             &.active{
                 background-color: rgb(39, 33, 116);
+                font-weight: bold;
                 a{
                 color: white;
                 }

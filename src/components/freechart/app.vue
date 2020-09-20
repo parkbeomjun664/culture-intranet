@@ -57,7 +57,6 @@ export default {
         }    
     },
     computed:{
-
         ...mapState("status", {
             country: "countries",
             date: "dates"
@@ -91,7 +90,7 @@ export default {
         count(){
             let n = []
             this.country.forEach(con => {
-                n.push(con.count)
+                n.push(con.count) 
             })
             n.sort((a,b)=>{
                 return a-b;
@@ -108,7 +107,7 @@ export default {
                         data: this.count,
                     }
                 ]
-            }
+            } 
             console.log(this.colors)
             console.log('result: ', result)
             return result
@@ -175,8 +174,6 @@ export default {
     methods:{
         changeDate(){
             if(this.startDate === null || this.endDate === null) return
-            console.log(this.startDate, this.endDate)
-            // data 형식을 바꾸기
             this.$store.dispatch("status/countByDate", {
                 fromDate: this.startDate,
                 toDate: this.endDate

@@ -92,7 +92,6 @@ export default {
     mounted(){
         this.$store.dispatch("status/list", {})
     },
-
     methods: {
         foo(room){
             console.log('Room: ', room)

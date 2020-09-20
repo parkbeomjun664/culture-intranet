@@ -44,12 +44,12 @@ export default {
     },
     //함수: 하나의 로직을 재실행 할 수 있도록 하는 것
     //로직: 데이터를 생성·표시·저장·변경하는 부분
-
+    //ajax : 자바스크립트를 통해서 서버에 데이터를 요청하는 것
     methods:{
        login(){
             if(this.id === "" || this.password === ""){
                 iziToast.warning({
-                    timeout: '2500',
+                    timeout: '2000',
                     icon: 'icon-person',
                     position: 'topCenter',
                     title: 'Error',
@@ -61,7 +61,6 @@ export default {
                 id: this.id,
                 password: this.password
             })
-            //id가 this.id 와 같고 password가 this.password와 같을때
             .then(()=>{
                 this.$router.push({
                     name: "usermanage"
@@ -72,7 +71,8 @@ export default {
                     timeout: '3500',
                     position: 'topRight',
                     title: 'Error',
-                    message: '아이디와 비밀번호가 일치하지 않습니다.',
+                    message:
+                    '아이디와 비밀번호가 일치하지 않습니다.'
                 })
                 console.log("FAIL")
             })

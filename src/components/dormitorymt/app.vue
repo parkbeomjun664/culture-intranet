@@ -109,7 +109,7 @@ export default {
         ...mapState("usermanage", {
             Thirdre: "list"
         }),
-
+        
         getSecondReports(){
             let result = this.reports.filter(report => report.LOC_ID.substring(0, 1) === '2')
             return result
@@ -118,7 +118,6 @@ export default {
             let result = this.reports.filter(report => report.LOC_ID.substring(0, 1) === '3')
             return result
         },
-
 
         computedRooms(){
             let re = [], sub = [];
