@@ -1,8 +1,14 @@
-import axios from '../../js/axios'; //axios: 현재 가장 성공적인 HTTP 클라이언트 라이브러리 
-import iziToast from 'izitoast';
+import axios from '../../js/axios';  
+import iziToast from 'izitoast';    
 
+//axios: 현재 가장 성공적인 HTTP 클라이언트 라이브러리
+//http: 인터넷에서 데이터를 주고받을 수 있는 프로토콜
+//프로토콜 : 데이터들을의 통신을 원활하게 해주는데 필요한 통신 규약
 //vue : 싱글 페이지 내에서 여러 페이지를 만들수 있도록 도와주는 것
 //vuex: 여러 컴포넌트들 사이에서 데이터 이동을 도와주는 것
+//자바스크립트: 객체 기반의 스크립트 프로그래밍 언어
+//html:  웹을 이루는 가장 기초적인 구성 요소입니다
+//css: HTML 요소들이 각종 미디어에서 어떻게 보이는가를 정의하는 데 사용되는 스타일 시트 언어
 const state = {
     userInfo: null
 }

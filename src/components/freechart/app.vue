@@ -1,7 +1,7 @@
 <template>
     <div class="container-fluid d-flex flex-column">
         <div class="up">
-            <h3 id="h2">MS-CHART</h3>             
+            <h3 id="h2">CHART</h3>             
         </div>
         <div class="chart flex-grow-1" id="whole">
             <div class="one">
@@ -97,7 +97,7 @@ export default {
             })
             return n
         },
-        
+
         datacollection1(){
             let result = {
                 labels: this.getCountry,
@@ -153,7 +153,6 @@ export default {
                         borderColor: ["black"],
                         pointRadius: 4,
                         pointBackgroundColor: 'black',
-                        
                     }
                 ]
             }
@@ -167,9 +166,6 @@ export default {
             return opdate
             console.log(opdate)
             },
-        // end(){
-        //     let end = document.getElementById('end').value
-        // }
     },
     methods:{
         changeDate(){

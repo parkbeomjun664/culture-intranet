@@ -30,7 +30,7 @@
                                 <i class="fas fa-hotel"></i>
                             </div>
                             <div class="flex-grow-1">
-                                기숙사마스터
+                                기숙사 마스터
                             </div>
                         </div>
                     </a>
@@ -47,7 +47,7 @@
                                 <i class="fas fa-chart-bar"></i>
                             </div>
                             <div class="flex-grow-1">
-                                MS-CHART
+                                CHART
                             </div>
                         </div>
                     </a>

@@ -98,6 +98,8 @@ export default {
             this.selectedRoom = room
         },
         move(event){
+            event.stopPropagation()
+            event.preventDefault()
             console.log(event.currentTarget)
             event.currentTarget.scrollBy({
                 top: 0,

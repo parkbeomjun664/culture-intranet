@@ -1,7 +1,7 @@
 <template>
     <div class="container-fluid">
         <div class="up d-flex">
-            <h3 id="h2">기숙사마스터</h3>             
+            <h3 id="h2">기숙사 마스터</h3>             
             <button class="btn btn-primary ml-auto" id="b">
                 조회
             </button>
@@ -101,7 +101,6 @@ export default {
         }
     },
     computed:{
-
         ...mapState("master", {
             reports: "list"
         }),

@@ -69,7 +69,7 @@
 <script>
 import iziToast from 'izitoast';
 import axios from '../../js/axios';
-import { mapState } from 'vuex'
+import { mapActions, mapState } from 'vuex'
 
 export default {
     name: "Usermanage",
@@ -102,6 +102,7 @@ export default {
     mounted(){
         this.$store.dispatch("usermanage/list", {})
         //store: 어플리케이션에서 관리하는 데이터 저장소
+        // actions 를 호출할 때는 아래와 같이 dispatch() 를 이용한다. 
     },
     methods:{
         valueTrans(T, ty){
@@ -127,7 +128,6 @@ export default {
                     tr.click()
                 }
             }
-            console.log(e)
         }, 
     },
     computed:{
@@ -211,7 +211,6 @@ export default {
 .up{
     margin: 20px 20px 10px 20px;
     padding-bottom: 10px;
-
 }
 #log{
     border-radius: 14px;
@@ -307,7 +306,8 @@ input:focus {
     }
 }
 .oq{
-    max-height: 70vh; overflow-y: auto;
+    max-height: 70vh; 
+    overflow-y: auto;
     border: 1px solid white;
 }
 .te{
@@ -315,5 +315,18 @@ input:focus {
 }
 td{
     cursor: pointer;
+}
+::-webkit-scrollbar {
+   width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+}
+::-webkit-scrollbar-thumb {
+  background: #888; 
+  border-radius: 4.5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555; 
 }
 </style>
