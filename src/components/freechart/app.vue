@@ -1,7 +1,10 @@
 <template>
     <div class="container-fluid d-flex flex-column">
-        <div class="up">
+        <div class="up d-flex">
             <h3 id="h2">CHART</h3>             
+            <button class="btn btn-primary ml-auto" id="b">
+                조회
+            </button>
         </div>
         <div class="chart flex-grow-1" id="whole">
             <div class="one">
@@ -87,6 +90,7 @@ export default {
             })
             return new_arr
         },
+        
         count(){
             let n = []
             this.country.forEach(con => {
@@ -97,6 +101,7 @@ export default {
             })
             return n
         },
+            //sort: 배열을 정렬해주는 함수
 
         datacollection1(){
             let result = {
@@ -233,5 +238,9 @@ h3{
     background-color: rgb(39, 33, 116);
     color: white;
     transition: transform 0.2s ease;
+}
+#b{
+    margin: 0px 5px 0px 0px;
+    background-color: rgb(39, 33, 116);
 }
 </style>

@@ -106,7 +106,7 @@ export default {
     },
     methods:{
         valueTrans(T, ty){
-            let value = T;
+            let value = T;                                                                      
             if(!value || value === "") return "-";
             if(ty == "date"){
                 return value.slice(0, 4)+ "-" + value.slice(4, 6) + "-" + value.slice(6);
@@ -136,6 +136,8 @@ export default {
                 el => el.USER_ID.includes(this.searchStr)
             )
         },
+        //filter 함수: 조건에 일치하는 것만 추출해 배열을 새로 생성하는 기능
+        //ㄴ 인자에는 현재 순환하는 배열의 값
         ...mapState("usermanage", {
             reports: "list"
         }),
