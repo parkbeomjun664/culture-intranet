@@ -64,18 +64,35 @@ Web report front-end에서 요구하는 정보의 처리 및 전송을 담당합
 
         TZ=Asia/Seoul
         JWT_SECRET=<임의의 긴 랜덤 문자열>
-        AUTH_HOST=127.0.0.1
+        AUTH_HOST=
+
+        MOCK_DB=false
 
         DB_URL=127.0.0.1
         DB_NAME=MESDB
         DB_USER=<DB 계정>
         DB_PASSWORD=<DB 비밀번호>
         DB_PORT=1433
-    
+
+   ※ 실제 값은 저장소에 커밋하지 않는다. .env 는 .gitignore 처리되어 있다.
+
 3. (CMD) npm start 실행 (프로그램 실행)
 
 
-작성자
------------
+MSSQL 없이 개발하기
+------------
 
- * 문성준 - colonist4@gmail.com
+MOCK_DB=true 로 두면 MSSQL 에 접속하지 않고 src/utils/mockDb.js 의
+가짜 데이터를 사용한다. 로그인 가능한 테스트 계정은 아래와 같다.
+
+        아이디 207190 / 비밀번호 207190
+        아이디 admin  / 비밀번호 admin
+
+사용자 목록을 제외한 나머지 테이블은 빈 값을 돌려주므로 해당 화면에는
+데이터가 표시되지 않는다. 실제 DB 에 붙일 때는 MOCK_DB=false 로 바꾼다.
+
+AUTH_HOST 를 비워두는 이유는, 값이 있으면 로그인 쿠키의 Domain 속성으로
+들어가는데 127.0.0.1 같은 IP 를 Domain 으로 지정하면 브라우저가 쿠키를
+버리기 때문이다. 비워두면 Domain 없는 host-only 쿠키로 내려간다.
+
+

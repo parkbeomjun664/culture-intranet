@@ -2,13 +2,7 @@ const {
     ConnectionPool
 } = require('mssql')
 
-const TABLES = {
-    user:"RWEBUSRDEF",
-    report:"RWEBFUNDEF",
-    group_report:"RWEBGRPFUN",
-    loc_master:"CSHPLOCSTS",
-    loc_status:"CSHPLOTLOC"
-}
+const { TABLES } = require('./tables');
 
 var POOL = null;
 
@@ -16,6 +10,13 @@ function createPool() {
     if (POOL !== null) {
         throw new Error('Pool already exists');
     }
+
+    // MSSQL 없이 띄우는 개발 모드. 실제 DB 대신 mockDb 의 가짜 pool 을 쓴다.
+    if (process.env.MOCK_DB === "true") {
+        const { createMockPool } = require('./mockDb');
+        return POOL = Promise.resolve(createMockPool());
+    }
+
     return POOL = (new ConnectionPool({
         user: process.env.DB_USER,
         password: process.env.DB_PASSWORD,

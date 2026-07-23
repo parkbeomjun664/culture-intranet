@@ -7,7 +7,7 @@
                         active: $route.name == 'usermanage'
                         //route.name이 usermange인 것을 active
                     }">
-                    <a href="http://127.0.0.1:5500/dist/#/usermanage" style="text-decoration: none">
+                    <router-link :to="{ name: 'usermanage' }" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
                                 <i class="far fa-address-card"></i>
@@ -16,7 +16,7 @@
                                 사용자 현황
                             </div>
                         </div>
-                    </a>
+                    </router-link>
                 </div>
             </li>
             <li>
@@ -24,7 +24,7 @@
                     :class="{
                         active: $route.name == 'dormitorymt'
                     }">
-                    <a href="http://127.0.0.1:5500/dist/#/dormitorymt" style="text-decoration: none">
+                    <router-link :to="{ name: 'dormitorymt' }" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
                                 <i class="fas fa-hotel"></i>
@@ -33,7 +33,7 @@
                                 기숙사 마스터
                             </div>
                         </div>
-                    </a>
+                    </router-link>
                 </div>
             </li>
              <li>
@@ -41,7 +41,7 @@
                     :class="{
                         active: $route.name == 'freechart'
                     }">                
-                    <a href="http://127.0.0.1:5500/dist/#/freechart" style="text-decoration: none">
+                    <router-link :to="{ name: 'freechart' }" style="text-decoration: none">
                         <div class="d-flex">
                             <div class="icon">
                                 <i class="fas fa-chart-bar"></i>
@@ -50,7 +50,7 @@
                                 CHART
                             </div>
                         </div>
-                    </a>
+                    </router-link>
                 </div>
             </li>           
              <!-- <li>

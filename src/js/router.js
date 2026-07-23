@@ -32,6 +32,10 @@ const beforeEnter = (to, from, next) => {
 Vue.use(VueRouter);
 const router = new VueRouter({
     routes:[{
+        path:"/",
+        redirect:{ name: "login" }
+    },
+    {
         name:"login",
         path:"/login",
         component:login,
